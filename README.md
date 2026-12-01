@@ -15,12 +15,9 @@ Pick one of three sets in the widget's settings:
   <img alt="The three flag sets in a system tray, each with ten example flags" src="docs/flag-sets-light.png" width="794">
 </picture>
 
-- **Twemoji**: flat, with rounded corners. The default.
-- **Circle Flags**: round. Also has flags for the Arabic and Esperanto layouts.
-- **Flag Icons**: square, so the flag fills the whole tray slot.
-
 Layouts without a flag in the chosen set, such as Braille or Latin American,
-show their text label instead.
+show their text label instead. Circle Flags also has flags for the Arabic and
+Esperanto layouts.
 
 ## Display styles
 
