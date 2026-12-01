@@ -10,10 +10,12 @@ layouts, or right-click it to pick one from a menu with each layout's flag.
 
 Pick one of three sets in the widget's settings:
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/flag-sets-dark.png">
   <img alt="The three flag sets in a system tray, each with ten example flags" src="docs/flag-sets-light.png" width="794">
 </picture>
+</p>
 
 Layouts without a flag in the chosen set, such as Braille or Latin American,
 show their text label instead. Circle Flags also has flags for the Arabic and
@@ -24,17 +26,21 @@ Esperanto layouts.
 Like the built-in indicator, Flagpole can show the flag, the layout's label, or
 the label over the flag:
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/display-styles-dark.png">
   <img alt="The flag, label, and label over flag display styles in a system tray" src="docs/display-styles-light.png" width="674">
 </picture>
+</p>
 
 Both settings are in the widget's configuration page:
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
   <img alt="Flagpole's settings: display style and flag set" src="docs/settings-light.png" width="440">
 </picture>
+</p>
 
 ## Installation
 
