@@ -1,0 +1,24 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Maxim Altoukhov",
+                "Email": "dev@maxalt.pro"
+            },
+            {
+                "Name": "Claude Opus 5.5"
+            }
+        ],
+        "Category": "Language",
+        "Description": "Keyboard layout indicator with crisp vector country flags",
+        "EnabledByDefault": true,
+        "Icon": "input-keyboard",
+        "Id": "pro.maxalt.flagpole",
+        "License": "GPL-3.0-or-later",
+        "Name": "Flagpole",
+        "Version": "1.0.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}
