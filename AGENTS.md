@@ -14,7 +14,7 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     sizes, extra flags for layouts without a country). `layoutmap.js`: XKB
     layout names to region codes.
   - `contents/config/main.xml`: the settings and their defaults.
-  - `contents/flags/<set>/`: the flags as `.svgz`, plus the set's `LICENSE`.
+  - `contents/flags/<set>/`: the flags as `.svg`, plus the set's `LICENSE`.
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/fetch-flags.sh`: downloads the upstream flag sets.
 - `tools/breeze-flags/`: draws the two Breeze sets.
@@ -34,8 +34,6 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     `FLAG_SIZES` in `canvas.py`). `FlagIcon.qml` picks the size with
     `Kirigami.Units.iconSizes.roundedIconSize` and shows it unscaled.
   - New flags go in `flags.py`, registered with `@flag`.
-  - The SVG output is deterministic. The `.svgz` bytes can differ between
-    zlib builds, so compare the SVG from `--svg DIR` instead.
 - A new set needs an entry in `flagsets.js`, a `LICENSE` in its folder, and a
   credit in the README's License section.
 - The default set is `defaultSetId` in `flagsets.js` and the `flagSet` default

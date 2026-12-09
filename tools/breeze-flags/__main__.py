@@ -3,7 +3,7 @@
 
 """Draws Flagpole's Breeze flag sets: flags in the style of the stock Breeze
 icon theme, in its fixed icon sizes, written to
-package/contents/flags/breeze/<size>/<region code>.svgz, and the same with
+package/contents/flags/breeze/<size>/<region code>.svg, and the same with
 rounded corners to package/contents/flags/breeze-rounded.
 
 Plain flags are drawn here, on the pixel grid of each size. Emblems too
@@ -13,14 +13,12 @@ twemoji (fetched by tools/fetch-flags.sh). Colors move to the Breeze palette.
 Usage, from the repository root:
 
     python3 tools/breeze-flags              regenerate the sets
-    python3 tools/breeze-flags --svg DIR    write plain SVG files to DIR instead
     python3 tools/breeze-flags --dump CODE  list a Twemoji flag's elements
 """
 
 from __future__ import annotations
 
 import argparse
-import gzip
 import shutil
 import sys
 from pathlib import Path
@@ -56,12 +54,9 @@ def license_file(ccby: str) -> str:
     )
 
 
-def write_file(path: Path, text: str, compress: bool) -> None:
+def write_file(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = text.encode()
-    if compress:
-        data = gzip.compress(data, compresslevel=9, mtime=0)
-    path.write_bytes(data)
+    path.write_bytes(text.encode())
 
 
 def dump(code: str) -> None:
@@ -91,9 +86,6 @@ def main() -> None:
         help="repository root (default: the one this tool is in)",
     )
     parser.add_argument(
-        "--svg", type=Path, metavar="DIR", help="write plain SVG files to DIR instead"
-    )
-    parser.add_argument(
         "--only",
         metavar="CODES",
         help="comma-separated region codes to draw (default: all)",
@@ -116,17 +108,16 @@ def main() -> None:
     only = args.only.split(",") if args.only else None
     codes = sorted(code for code in SPECS if only is None or code in only)
     missing = 0
-    for f in sorted(twemoji.directory.glob("*.svgz")):
+    for f in sorted(twemoji.directory.glob("*.svg")):
         if f.stem not in SPECS:
             print(f"no Breeze flag for {f.stem}", file=sys.stderr)
             missing += 1
 
     def dest(set_id: str) -> Path:
-        return args.svg / set_id if args.svg else flags / f"{set_id}.new"
+        return flags / f"{set_id}.new"
 
-    if not args.svg:
-        for set_id, _ in SETS:
-            shutil.rmtree(dest(set_id), ignore_errors=True)
+    for set_id, _ in SETS:
+        shutil.rmtree(dest(set_id), ignore_errors=True)
     for code in codes:
         spec = SPECS[code]
         for size in SIZES:
@@ -134,15 +125,9 @@ def main() -> None:
             spec.draw(c)
             for set_id, radius in SETS:
                 svg = c.svg(radius * FLAG_SIZES[size][0])
-                file = dest(set_id) / str(size) / code
-                if args.svg:
-                    write_file(file.with_suffix(".svg"), svg, False)
-                else:
-                    write_file(file.with_suffix(".svgz"), svg, True)
-    if args.svg:
-        return
+                write_file(dest(set_id) / str(size) / f"{code}.svg", svg)
     for set_id, _ in SETS:
-        write_file(dest(set_id) / "LICENSE", license_file(credit), False)
+        write_file(dest(set_id) / "LICENSE", license_file(credit))
     if only is not None or missing:
         sys.exit(f"partial sets left in {dest('*')}")
     for set_id, _ in SETS:

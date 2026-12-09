@@ -3,10 +3,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Downloads the flag sets into package/contents/flags/<set>/, renaming files to
-# region codes (us, de) and gzip-compressing them to .svgz, which Qt reads
-# directly. Only flags of countries that have an XKB layout are kept, since the
-# widget cannot show any other (see layoutmap.js). Each set gets a LICENSE file
-# with credits.
+# region codes (us, de). Only flags of countries that have an XKB layout are
+# kept, since the widget cannot show any other (see layoutmap.js). Each set
+# gets a LICENSE file with credits.
 #
 # Usage: tools/fetch-flags.sh [set...]   (twemoji, circle-flags; default: all)
 # XKB_RULES overrides the layout list (default: /usr/share/X11/xkb/rules/evdev.lst).
@@ -56,7 +55,7 @@ twemoji() {
         "Twemoji $TWEMOJI, https://github.com/jdecked/twemoji" \
         "Copyright 2019 Twitter, Inc and other contributors" \
         "Copyright 2024 jdecked and other contributors" \
-        "Licensed under CC-BY 4.0. Files renamed to region codes and gzipped, graphics unmodified."
+        "Licensed under CC-BY 4.0. Files renamed to region codes, graphics unmodified."
 }
 
 circle-flags() {
@@ -71,7 +70,7 @@ circle-flags() {
     license "$(ls "$WORK"/src/LICENSE* | head -1)" \
         "Circle Flags $CIRCLE_FLAGS, https://github.com/HatScripts/circle-flags" \
         "Copyright (c) 2024 HatScripts" \
-        "Licensed under the MIT License. lang-*.svgz are upstream's language/*.svg, gzipped."
+        "Licensed under the MIT License. lang-*.svg are upstream's language/*.svg."
 }
 
 SETS=(twemoji circle-flags)
@@ -85,7 +84,6 @@ for s in "${@:-${SETS[@]}}"; do
     DEST="$WORK/out/$s"
     mkdir -p "$DEST"
     "$s"
-    for f in "$DEST"/*.svg; do gzip -9n "$f" && mv "$f.gz" "${f}z"; done
     rm -rf "${FLAGS:?}/$s" && mkdir -p "$FLAGS" && mv "$DEST" "$FLAGS/$s"
-    echo "$s: $(ls "$FLAGS/$s"/*.svgz | wc -l) flags, $(du -sh "$FLAGS/$s" | cut -f1)"
+    echo "$s: $(ls "$FLAGS/$s"/*.svg | wc -l) flags, $(du -sh "$FLAGS/$s" | cut -f1)"
 done

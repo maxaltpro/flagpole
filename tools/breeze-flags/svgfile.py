@@ -5,7 +5,6 @@
 
 from __future__ import annotations
 
-import gzip
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -42,11 +41,8 @@ def _node(e: ET.Element) -> Node:
 
 
 def read_svg(path: Path) -> list[Node]:
-    """Returns the top-level elements of a (gzipped) SVG file."""
-    data = path.read_bytes()
-    if path.suffix == ".svgz":
-        data = gzip.decompress(data)
-    root = ET.fromstring(data)
+    """Returns the top-level elements of an SVG file."""
+    root = ET.fromstring(path.read_bytes())
     if _local(root.tag) != "svg":
         raise ValueError(f"{path}: not an SVG file")
     return [_node(e) for e in root]

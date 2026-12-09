@@ -21,7 +21,7 @@ directory = Path()
 @functools.cache
 def elements(code: str) -> list[Node]:
     """The top-level elements of a Twemoji flag."""
-    return read_svg(directory / f"{code}.svgz")
+    return read_svg(directory / f"{code}.svg")
 
 
 def license_text() -> str:
