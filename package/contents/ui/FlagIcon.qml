@@ -14,10 +14,12 @@ import "../code/flagsets.js" as FlagSets
  * Vector flag for an XKB layout, taken from one of the bundled flag sets.
  * `valid` is false when the set has no flag for the layout.
  *
- * This is a plain Image rather than Kirigami.Icon: Kirigami.Icon reports
- * itself valid even when the file is missing, and could tint the flag.
+ * The flag is a plain Image rather than Kirigami.Icon: Kirigami.Icon reports
+ * itself valid even when the file is missing, and could tint the flag. It sits
+ * in an Item so that the size of the loaded file, which picks the file for a
+ * set with fixed sizes, never feeds back into the size of the flag.
  */
-Image {
+Item {
     id: root
 
     /* XKB layout name, e.g. "us" */
@@ -27,7 +29,7 @@ Image {
     /* Text shown in a badge over the flag's corner, if any */
     property string badgeText
 
-    readonly property bool valid: status === Image.Ready
+    readonly property bool valid: image.status === Image.Ready
 
     /*
      * A set drawn for fixed icon sizes is shown at a standard icon size,
@@ -36,18 +38,24 @@ Image {
     readonly property bool fixedSizes: FlagSets.hasSizes(flagSet)
     readonly property int iconSize: Kirigami.Units.iconSizes.roundedIconSize(Math.min(width, height))
 
-    source: {
-        const path = FlagSets.flagPath(flagSet, layout, iconSize);
-        return path ? Qt.resolvedUrl("../" + path) : "";
+    Image {
+        id: image
+
+        anchors.fill: parent
+
+        source: {
+            const path = FlagSets.flagPath(root.flagSet, root.layout, root.iconSize);
+            return path ? Qt.resolvedUrl("../" + path) : "";
+        }
+        /* Render the vector image at the displayed size, so it stays sharp. */
+        sourceSize: root.fixedSizes ? Qt.size(root.iconSize, root.iconSize) : Qt.size(root.width, root.height)
+        fillMode: root.fixedSizes ? Image.Pad : Image.PreserveAspectFit
     }
-    /* Render the vector image at the displayed size, so it stays sharp. */
-    sourceSize: fixedSizes ? Qt.size(iconSize, iconSize) : Qt.size(width, height)
-    fillMode: fixedSizes ? Image.Pad : Image.PreserveAspectFit
 
     WorkspaceComponents.BadgeOverlay {
         /* The badge sits on the visible flag, not on the whole item. */
-        x: (root.width + root.paintedWidth) / 2 - width
-        y: (root.height + root.paintedHeight) / 2 - height
+        x: (root.width + image.paintedWidth) / 2 - width
+        y: (root.height + image.paintedHeight) / 2 - height
         /*
          * BadgeOverlay is set really tight to save space;
          * undo that for legibility (like the built-in widget does).
@@ -56,6 +64,6 @@ Image {
 
         visible: root.badgeText !== ""
         text: root.badgeText
-        icon: root
+        icon: image
     }
 }
