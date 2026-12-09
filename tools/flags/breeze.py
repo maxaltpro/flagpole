@@ -14,9 +14,6 @@ from svgfile import node_box
 from svgpath import parse_path, subpaths
 from upstream import TWEMOJI, Files, license_file
 
-# The icon sizes drawn; Flagpole picks the closest one.
-SIZES = (16, 22, 32)
-
 # The same flags, square or rounded. The corner radius is a fraction of the
 # width of a rectangular flag at each size, so that square flags are rounded
 # alike.
@@ -47,7 +44,7 @@ def make() -> dict[str, Files]:
         )
     sets: dict[str, Files] = {set_id: {} for set_id, _ in SETS}
     for code, spec in sorted(SPECS.items()):
-        for size in SIZES:
+        for size in FLAG_SIZES:
             c = Canvas(code, size, spec.square)
             spec.draw(c)
             for set_id, radius in SETS:
