@@ -77,8 +77,8 @@ out and back in, and set **Keyboard Layout** back to *Shown when relevant*.
   countries that have an XKB keyboard layout, since the widget cannot show
   any other.
 - `tools/breeze-flags` draws the two Breeze sets, taking the emblems that are
-  too detailed to draw from the Twemoji set: run
-  `go -C tools/breeze-flags run .` after `tools/fetch-flags.sh`. It needs Go.
+  too detailed to draw from the Twemoji set: run `python3 tools/breeze-flags`
+  after `tools/fetch-flags.sh`. It needs Python 3.11 or later and nothing else.
 
 ## License
 
