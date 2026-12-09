@@ -3,18 +3,22 @@
         "Authors": [
             {
                 "Name": "Maxim Altoukhov",
+                "Task": "Author",
                 "Email": "dev@maxalt.pro",
-                "Website": "https://maxalt.pro"
+                "Website": "https://maxalt.pro/"
             }
         ],
+        "BugReportUrl": "https://github.com/maxaltpro/flagpole/issues",
         "Category": "Language",
-        "Description": "Keyboard layout indicator with crisp vector country flags",
+        "Copyright": "© 2026 Maxim Altoukhov",
+        "Description": "Keyboard layout indicator with crisp flags",
         "EnabledByDefault": true,
         "Icon": "input-keyboard",
         "Id": "pro.maxalt.flagpole",
         "License": "GPL-3.0-or-later",
         "Name": "Flagpole",
-        "Version": "1.0.0"
+        "Version": "1.0.0",
+        "Website": "https://github.com/maxaltpro/flagpole"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.0",
