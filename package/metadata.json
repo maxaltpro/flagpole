@@ -11,7 +11,7 @@
         "BugReportUrl": "https://github.com/maxaltpro/flagpole/issues",
         "Category": "Language",
         "Copyright": "© 2026 Maxim Altoukhov",
-        "Description": "Keyboard layout indicator with crisp flags",
+        "Description": "Keyboard layout indicator with country flags",
         "EnabledByDefault": true,
         "Icon": "input-keyboard",
         "Id": "pro.maxalt.flagpole",
