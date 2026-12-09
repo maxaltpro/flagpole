@@ -17,14 +17,13 @@ Pick one of four sets in the widget's settings:
 </picture>
 </p>
 
-The third set, Breeze, is drawn for Flagpole to match Plasma's Breeze icon
-theme: Breeze colors and shading, and flags that stay sharp at the icon sizes
-the system tray uses. Breeze Rounded is the same set with corners rounded like
-Twemoji's; it needs Qt 6.7 or later, and older versions show it with square
-corners.
+The two Breeze sets are drawn for Flagpole to match Plasma's Breeze icon theme:
+Breeze colors and shading, and flags that stay sharp at the icon sizes the
+system tray uses. The rounded corners are like Twemoji's; they need Qt 6.7 or
+later, and older versions show them square.
 
 Layouts without a flag in the chosen set, such as Braille or Latin American,
-show their text label instead. Circle Flags also has flags for the Arabic and
+show their text label instead. Circle flags also has flags for the Arabic and
 Esperanto layouts.
 
 ## Display styles

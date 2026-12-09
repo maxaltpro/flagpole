@@ -20,10 +20,10 @@
 const defaultSetId = "breeze-rounded";
 
 const sets = [
-    { id: "twemoji", name: "Twemoji", url: "https://github.com/jdecked/twemoji" },
-    { id: "circle-flags", name: "Circle Flags", url: "https://github.com/HatScripts/circle-flags", layoutFlags: { "ara": "lang-ar", "epo": "lang-eo" } },
     { id: "breeze", name: "Breeze", sizes: [16, 22, 32] },
-    { id: "breeze-rounded", name: "Breeze Rounded", sizes: [16, 22, 32] },
+    { id: "breeze-rounded", name: "Breeze (rounded corners)", sizes: [16, 22, 32] },
+    { id: "twemoji", name: "Twemoji", url: "https://github.com/jdecked/twemoji" },
+    { id: "circle-flags", name: "Circle flags", url: "https://github.com/HatScripts/circle-flags", layoutFlags: { "ara": "lang-ar", "epo": "lang-eo" } },
 ];
 
 /* The set with the given id, or the default set if there is none. */
