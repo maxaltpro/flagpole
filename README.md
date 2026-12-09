@@ -31,7 +31,7 @@ Both options are in the widget's settings:
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
-  <img alt="Flagpole's settings: flag set and label" src="docs/settings-light.png" width="440">
+  <img alt="Flagpole's settings: a preview of the keyboard layouts, the flag set and the label" src="docs/settings-light.png" width="440">
 </picture>
 </p>
 
