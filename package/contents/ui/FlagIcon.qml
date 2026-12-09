@@ -53,14 +53,20 @@ Item {
     }
 
     WorkspaceComponents.BadgeOverlay {
-        /* The badge sits on the visible flag, not on the whole item. */
-        x: (root.width + image.paintedWidth) / 2 - width
-        y: (root.height + image.paintedHeight) / 2 - height
         /*
-         * BadgeOverlay is set really tight to save space;
-         * undo that for legibility (like the built-in widget does).
+         * The badge sits in the corner of the square icon, as in the built-in
+         * widget, rather than of the flag, which leaves room around it, or of
+         * the whole item: that way it covers less of the flag.
          */
-        horizontalPadding: Kirigami.Units.smallSpacing
+        readonly property real iconBox: root.fixedSizes ? root.iconSize : Math.min(root.width, root.height)
+        x: Math.round((root.width + iconBox) / 2 - width)
+        y: Math.round((root.height + iconBox) / 2 - height)
+        /*
+         * BadgeOverlay has no padding, to save space; a little keeps the text
+         * off the badge's rounded ends. The built-in widget's padding of
+         * smallSpacing would make the badge as wide as a small flag.
+         */
+        horizontalPadding: Kirigami.Units.smallSpacing / 2
 
         visible: root.badgeText !== ""
         text: root.badgeText
