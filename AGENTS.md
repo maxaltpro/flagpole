@@ -46,6 +46,11 @@ Flagpole supports Plasma 6.0 and later (`X-Plasma-API-Minimum-Version`). Do
 not use a newer API without a fallback. The rounded Breeze set uses an SVG
 mask, which needs Qt 6.7. Earlier versions show the set with square corners.
 
+Plasma's `BadgeOverlay`, the label badge, is a `Kirigami.Badge` since Plasma
+6.7 and a plain `Rectangle` before. Set only the properties both have, or check
+for the property first: assigning one that does not exist fails to load the
+widget.
+
 ## Testing
 
 There are no automated tests. `tools/install.sh` copies the working copy over

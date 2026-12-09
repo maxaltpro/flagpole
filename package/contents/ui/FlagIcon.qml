@@ -53,6 +53,8 @@ Item {
     }
 
     WorkspaceComponents.BadgeOverlay {
+        id: badge
+
         /*
          * The badge sits in the corner of the square icon, as in the built-in
          * widget, rather than of the flag, which leaves room around it, or of
@@ -61,15 +63,22 @@ Item {
         readonly property real iconBox: root.fixedSizes ? root.iconSize : Math.min(root.width, root.height)
         x: Math.round((root.width + iconBox) / 2 - width)
         y: Math.round((root.height + iconBox) / 2 - height)
-        /*
-         * BadgeOverlay has no padding, to save space; a little keeps the text
-         * off the badge's rounded ends. The built-in widget's padding of
-         * smallSpacing would make the badge as wide as a small flag.
-         */
-        horizontalPadding: Kirigami.Units.smallSpacing / 2
-
         visible: root.badgeText !== ""
         text: root.badgeText
         icon: image
+
+        /*
+         * Since Plasma 6.7, BadgeOverlay has no padding, to save space; a
+         * little keeps the text off the badge's rounded ends. The built-in
+         * widget's padding of smallSpacing would make the badge as wide as a
+         * small flag. Earlier versions pad the text themselves and have no
+         * padding property, so setting it in a binding would fail to load the
+         * widget.
+         */
+        Component.onCompleted: {
+            if (badge.horizontalPadding !== undefined) {
+                badge.horizontalPadding = Kirigami.Units.smallSpacing / 2;
+            }
+        }
     }
 }
