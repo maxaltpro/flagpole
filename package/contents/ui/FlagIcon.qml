@@ -29,13 +29,20 @@ Image {
 
     readonly property bool valid: status === Image.Ready
 
+    /*
+     * A set drawn for fixed icon sizes is shown at a standard icon size,
+     * unscaled and centered on whole pixels, as Kirigami.Icon shows icons.
+     */
+    readonly property bool fixedSizes: FlagSets.hasSizes(flagSet)
+    readonly property int iconSize: Kirigami.Units.iconSizes.roundedIconSize(Math.min(width, height))
+
     source: {
-        const path = FlagSets.flagPath(flagSet, layout);
+        const path = FlagSets.flagPath(flagSet, layout, iconSize);
         return path ? Qt.resolvedUrl("../" + path) : "";
     }
     /* Render the vector image at the displayed size, so it stays sharp. */
-    sourceSize: Qt.size(width, height)
-    fillMode: Image.PreserveAspectFit
+    sourceSize: fixedSizes ? Qt.size(iconSize, iconSize) : Qt.size(width, height)
+    fillMode: fixedSizes ? Image.Pad : Image.PreserveAspectFit
 
     WorkspaceComponents.BadgeOverlay {
         /* The badge sits on the visible flag, not on the whole item. */

@@ -32,7 +32,7 @@ PlasmoidItem {
 
     /* Local path of a layout's flag file, for QIcon-based APIs (menu actions) */
     function flagFilePath(layout: string): string {
-        const path = FlagSets.flagPath(root.flagSet, layout);
+        const path = FlagSets.flagPath(root.flagSet, layout, Kirigami.Units.iconSizes.small);
         if (!path) {
             return "";
         }
