@@ -43,8 +43,8 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 ## Compatibility
 
 Flagpole supports Plasma 6.0 and later (`X-Plasma-API-Minimum-Version`). Do
-not use a newer API without a fallback. Breeze Rounded uses an SVG mask, which
-needs Qt 6.7. Earlier versions show the set with square corners.
+not use a newer API without a fallback. The rounded Breeze set uses an SVG
+mask, which needs Qt 6.7. Earlier versions show the set with square corners.
 
 ## Testing
 

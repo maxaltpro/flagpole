@@ -13,7 +13,7 @@ Pick one of four sets in the widget's settings:
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/flag-sets-dark.png">
-  <img alt="The three flag sets in a system tray, each with ten example flags" src="docs/flag-sets-light.png" width="794">
+  <img alt="The four flag sets in a system tray, each with ten example flags" src="docs/flag-sets-light.png" width="863">
 </picture>
 </p>
 
@@ -33,8 +33,8 @@ flag:
 
 <p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/display-styles-dark.png">
-  <img alt="The flag, label, and label over flag display styles in a system tray" src="docs/display-styles-light.png" width="674">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/label-over-flag-dark.png">
+  <img alt="A flag in a system tray, without and with the layout's label over it" src="docs/label-over-flag-light.png" width="440">
 </picture>
 </p>
 
@@ -43,7 +43,7 @@ Both settings are in the widget's configuration page:
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/settings-dark.png">
-  <img alt="Flagpole's settings: display style and flag set" src="docs/settings-light.png" width="440">
+  <img alt="Flagpole's settings: flag set and label" src="docs/settings-light.png" width="440">
 </picture>
 </p>
 
