@@ -466,8 +466,21 @@ const (
 	shadowBottom = 0.2 // black overlay of the bottom pixel row
 )
 
-// svg returns the finished icon.
-func (c *Canvas) svg() string {
+// rectPath returns path data for a rectangle with corners of radius r.
+func rectPath(x, y, w, h, r float64) string {
+	if r = math.Min(r, math.Min(w, h)/2); r <= 0 {
+		return fmt.Sprintf("M%s %sH%sV%sH%sZ", num(x), num(y), num(x+w), num(y+h), num(x))
+	}
+	arc := func(x, y float64) string { return fmt.Sprintf("A%s %s 0 0 1 %s %s", num(r), num(r), num(x), num(y)) }
+	return fmt.Sprintf("M%s %sH%s", num(x+r), num(y), num(x+w-r)) + arc(x+w, y+r) +
+		"V" + num(y+h-r) + arc(x+w-r, y+h) + "H" + num(x+r) + arc(x, y+h-r) +
+		"V" + num(y+r) + arc(x+r, y) + "Z"
+}
+
+// svg returns the finished icon, its corners rounded to the given radius. The
+// rounding is a mask, which Qt renders from Qt 6.7 on; older versions ignore
+// it and show square corners.
+func (c *Canvas) svg(radius float64) string {
 	body := strings.Join(c.body, "")
 	seen := map[string]bool{}
 	var major, minor []string
@@ -488,24 +501,44 @@ func (c *Canvas) svg() string {
 		return `fill="` + mapping[s[6:13]] + `"`
 	})
 
-	shape := fmt.Sprintf("M%s %sH%sV%sH%sZ", num(c.X), num(c.Y), num(c.X+c.W), num(c.Y+c.H), num(c.X))
+	shape := rectPath(c.X, c.Y, c.W, c.H, 0)
 	bx0, bx1 := c.X, c.X+c.W
 	if c.outline != "" {
-		shape, bx0, bx1 = c.outline, c.bottomX0, c.bottomX1
+		// A flag that is not a rectangle keeps its own corners.
+		shape, bx0, bx1, radius = c.outline, c.bottomX0, c.bottomX1, 0
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">`, c.S, c.S, c.S, c.S)
 	fmt.Fprintf(&b, `<defs><linearGradient id="light" x1="0" y1="%s" x2="0" y2="%s" gradientUnits="userSpaceOnUse">`+
 		`<stop offset="0" stop-color="#ffffff" stop-opacity="%s"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>`+
-		`</linearGradient></defs>`, num(c.Y), num(c.Y+c.H), num(lightTop))
+		`</linearGradient>`, num(c.Y), num(c.Y+c.H), num(lightTop))
+	if radius > 0 {
+		fmt.Fprintf(&b, `<mask id="round" maskUnits="userSpaceOnUse" x="0" y="0" width="%d" height="%d">`+
+			`<path fill="#ffffff" d="%s"/></mask>`, c.S, c.S, rectPath(c.X, c.Y, c.W, c.H, radius))
+	}
+	b.WriteString(`</defs>`)
+	if radius > 0 {
+		b.WriteString(`<g mask="url(#round)">`)
+	}
 	b.WriteString(body)
 	fmt.Fprintf(&b, `<path fill="url(#light)" d="%s"/>`, shape)
-	if c.outline == "" {
-		fmt.Fprintf(&b, `<path fill="#ffffff" fill-opacity="%s" d="M%s %sH%sV%sH%sZ"/>`,
-			num(highlightTop), num(c.X), num(c.Y), num(c.X+c.W), num(c.Y+1), num(c.X))
+	switch {
+	case radius > 0:
+		// The edges follow the rounded corners: the flag minus itself moved
+		// down or up by a pixel, cut to the flag by the mask.
+		fmt.Fprintf(&b, `<path fill="#ffffff" fill-opacity="%s" fill-rule="evenodd" d="%s%s"/>`,
+			num(highlightTop), shape, rectPath(c.X, c.Y+1, c.W, c.H, radius))
+		fmt.Fprintf(&b, `<path fill="#000000" fill-opacity="%s" fill-rule="evenodd" d="%s%s"/>`,
+			num(shadowBottom), shape, rectPath(c.X, c.Y-1, c.W, c.H, radius))
+		b.WriteString(`</g>`)
+	case c.outline == "":
+		fmt.Fprintf(&b, `<path fill="#ffffff" fill-opacity="%s" d="%s"/>`,
+			num(highlightTop), rectPath(c.X, c.Y, c.W, 1, 0))
+		fallthrough
+	default:
+		fmt.Fprintf(&b, `<path fill="#000000" fill-opacity="%s" d="%s"/>`,
+			num(shadowBottom), rectPath(bx0, c.Y+c.H-1, bx1-bx0, 1, 0))
 	}
-	fmt.Fprintf(&b, `<path fill="#000000" fill-opacity="%s" d="M%s %sH%sV%sH%sZ"/>`,
-		num(shadowBottom), num(bx0), num(c.Y+c.H-1), num(bx1), num(c.Y+c.H), num(bx0))
 	b.WriteString("</svg>\n")
 	return b.String()
 }

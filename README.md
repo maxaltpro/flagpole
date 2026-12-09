@@ -8,7 +8,7 @@ layouts, or right-click it to pick one from a menu with each layout's flag.
 
 ## Flag sets
 
-Pick one of four sets in the widget's settings:
+Pick one of five sets in the widget's settings:
 
 <p>
 <picture>
@@ -19,7 +19,9 @@ Pick one of four sets in the widget's settings:
 
 The fourth set, Breeze, is drawn for Flagpole to match Plasma's Breeze icon
 theme: Breeze colors and shading, and flags that stay sharp at the icon sizes
-the system tray uses.
+the system tray uses. Breeze Rounded is the same set with corners rounded like
+Twemoji's; it needs Qt 6.7 or later, and older versions show it with square
+corners.
 
 Layouts without a flag in the chosen set, such as Braille or Latin American,
 show their text label instead. Circle Flags also has flags for the Arabic and
@@ -74,15 +76,15 @@ out and back in, and set **Keyboard Layout** back to *Shown when relevant*.
   The versions are pinned at the top of the script. It keeps only the flags of
   countries that have an XKB keyboard layout, since the widget cannot show
   any other.
-- `tools/breeze-flags` draws the Breeze set, taking the emblems that are too
-  detailed to draw from the Twemoji set: run `go -C tools/breeze-flags run .`
-  after `tools/fetch-flags.sh`. It needs Go.
+- `tools/breeze-flags` draws the two Breeze sets, taking the emblems that are
+  too detailed to draw from the Twemoji set: run
+  `go -C tools/breeze-flags run .` after `tools/fetch-flags.sh`. It needs Go.
 
 ## License
 
 Flagpole is licensed under the [GNU GPL v3 or later](LICENSE). Flag artwork:
 [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0),
 [Circle Flags](https://github.com/HatScripts/circle-flags) (MIT),
-[flag-icons](https://github.com/lipis/flag-icons) (MIT), and the Breeze set
+[flag-icons](https://github.com/lipis/flag-icons) (MIT), and the Breeze sets
 (CC-BY 4.0, with emblems adapted from Twemoji).
 Each set's license is included in its folder under `package/contents/flags/`.

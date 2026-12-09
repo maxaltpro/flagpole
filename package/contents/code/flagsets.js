@@ -23,6 +23,7 @@ const sets = [
     { id: "circle-flags", name: "Circle Flags", layoutFlags: { "ara": "lang-ar", "epo": "lang-eo" } },
     { id: "flag-icons", name: "Flag Icons" },
     { id: "breeze", name: "Breeze", sizes: [16, 22, 32] },
+    { id: "breeze-rounded", name: "Breeze Rounded", sizes: [16, 22, 32] },
 ];
 
 /* The set with the given id, or the default set if there is none. */
