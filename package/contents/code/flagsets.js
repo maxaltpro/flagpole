@@ -16,7 +16,7 @@
 
 .import "layoutmap.js" as LayoutMap
 
-const defaultSetId = "twemoji";
+const defaultSetId = "breeze-rounded";
 
 const sets = [
     { id: "twemoji", name: "Twemoji" },

@@ -22,7 +22,7 @@
     </entry>
     <entry name="flagSet" type="String">
       <label>Id of the flag icon set, see contents/code/flagsets.js.</label>
-      <default>twemoji</default>
+      <default>breeze-rounded</default>
     </entry>
   </group>
 
