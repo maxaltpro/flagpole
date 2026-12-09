@@ -26,10 +26,10 @@ Layouts without a flag in the chosen set, such as Braille or Latin American,
 show their text label instead. Circle flags also has flags for the Arabic and
 Esperanto layouts.
 
-## Display styles
+## Label over flag
 
-Like the built-in indicator, Flagpole can show the flag, the layout's label, or
-the label over the flag:
+Like the built-in indicator, Flagpole can show the layout's label over the
+flag:
 
 <p>
 <picture>

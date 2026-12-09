@@ -10,15 +10,9 @@
   <kcfgfile name=""/>
 
   <group name="General">
-    <!-- Same values as the built-in Keyboard Layout widget. -->
-    <entry name="displayStyle" type="Enum">
-      <label>Whether to show text, a flag, or both on the compact representation.</label>
-      <choices>
-        <choice name="Label"/>
-        <choice name="Flag"/>
-        <choice name="LabelOverFlag"/>
-      </choices>
-      <default>1</default>
+    <entry name="showLabel" type="Bool">
+      <label>Whether to show the layout's label over the flag.</label>
+      <default>false</default>
     </entry>
     <entry name="flagSet" type="String">
       <label>Id of the flag icon set, see contents/code/flagsets.js.</label>

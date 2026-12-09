@@ -20,8 +20,7 @@ import "../code/flagsets.js" as FlagSets
 PlasmoidItem {
     id: root
 
-    /* 0: label, 1: flag, 2: label over flag (see config/main.xml) */
-    readonly property int displayStyle: Plasmoid.configuration.displayStyle
+    readonly property bool showLabel: Plasmoid.configuration.showLabel
     readonly property string flagSet: Plasmoid.configuration.flagSet
 
     preferredRepresentation: fullRepresentation
@@ -92,8 +91,8 @@ PlasmoidItem {
 
             layout: switcher.layoutNames.shortName
             flagSet: root.flagSet
-            badgeText: root.displayStyle === 2 ? label.text : ""
-            visible: valid && root.displayStyle !== 0
+            badgeText: root.showLabel ? label.text : ""
+            visible: valid
         }
 
         PlasmaComponents3.Label {
@@ -103,7 +102,8 @@ PlasmoidItem {
             width: Math.min(switcher.width, switcher.height)
             height: width
 
-            visible: root.displayStyle === 0 || !flag.valid
+            /* For layouts without a flag in the set */
+            visible: !flag.valid
 
             font.pointSize: height || Kirigami.Theme.defaultFont.pointSize
             fontSizeMode: Text.Fit

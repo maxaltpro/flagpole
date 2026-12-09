@@ -79,4 +79,4 @@ Checks:
 
 `docs/*-light.png` and `docs/*-dark.png` are rendered at 2x with transparent
 backgrounds. In the README, each image's `width` is half its pixel width.
-Retake them when the flags, the display styles or the settings page change.
+Retake them when the flags, the label badge or the settings page change.
