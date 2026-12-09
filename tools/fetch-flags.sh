@@ -8,14 +8,13 @@
 # widget cannot show any other (see layoutmap.js). Each set gets a LICENSE file
 # with credits.
 #
-# Usage: tools/fetch-flags.sh [set...]   (twemoji, circle-flags, flag-icons; default: all)
+# Usage: tools/fetch-flags.sh [set...]   (twemoji, circle-flags; default: all)
 # XKB_RULES overrides the layout list (default: /usr/share/X11/xkb/rules/evdev.lst).
 
 set -euo pipefail
 
 TWEMOJI=17.0.3
 CIRCLE_FLAGS=2.8.0
-FLAG_ICONS=7.6.0
 
 FLAGS="$(cd "$(dirname "$0")/.." && pwd)/package/contents/flags"
 WORK="$(mktemp -d)"
@@ -75,19 +74,7 @@ circle-flags() {
         "Licensed under the MIT License. lang-*.svgz are upstream's language/*.svg, gzipped."
 }
 
-flag-icons() {
-    github_tarball lipis/flag-icons "v$FLAG_ICONS" '*/LICENSE' '*/flags/1x1/*.svg'
-    local f
-    for f in "$WORK"/src/flags/1x1/*.svg; do
-        [[ "$LAYOUTS" == *" $(basename "$f" .svg) "* ]] && cp "$f" "$DEST/"
-    done
-    license "$WORK/src/LICENSE" \
-        "flag-icons $FLAG_ICONS (square 1x1 variant), https://github.com/lipis/flag-icons" \
-        "Copyright (c) 2013 Panayiotis Lipiridis" \
-        "Licensed under the MIT License. Files gzipped, graphics unmodified."
-}
-
-SETS=(twemoji circle-flags flag-icons)
+SETS=(twemoji circle-flags)
 
 for s in "${@:-${SETS[@]}}"; do
     [[ " ${SETS[*]} " == *" $s "* ]] || { echo "Unknown flag set: $s (known: ${SETS[*]})" >&2; exit 1; }

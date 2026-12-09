@@ -25,8 +25,8 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 - Everything under `package/contents/flags/` is generated: never edit it by
   hand. Change the script that produces it, rerun it, and commit both
   together.
-- `tools/fetch-flags.sh` fetches Twemoji, Circle Flags and Flag Icons at the
-  versions pinned at its top. It keeps only countries that have an XKB layout.
+- `tools/fetch-flags.sh` fetches Twemoji and Circle Flags at the versions
+  pinned at its top. It keeps only countries that have an XKB layout.
 - `python3 tools/breeze-flags` writes `breeze` and `breeze-rounded`. It needs
   Python 3.11 or later and only the standard library. It takes emblems from
   the Twemoji set, so run `tools/fetch-flags.sh` first.

@@ -8,7 +8,7 @@ layouts, or right-click it to pick one from a menu with each layout's flag.
 
 ## Flag sets
 
-Pick one of five sets in the widget's settings:
+Pick one of four sets in the widget's settings:
 
 <p>
 <picture>
@@ -17,7 +17,7 @@ Pick one of five sets in the widget's settings:
 </picture>
 </p>
 
-The fourth set, Breeze, is drawn for Flagpole to match Plasma's Breeze icon
+The third set, Breeze, is drawn for Flagpole to match Plasma's Breeze icon
 theme: Breeze colors and shading, and flags that stay sharp at the icon sizes
 the system tray uses. Breeze Rounded is the same set with corners rounded like
 Twemoji's; it needs Qt 6.7 or later, and older versions show it with square
@@ -84,7 +84,6 @@ out and back in, and set **Keyboard Layout** back to *Shown when relevant*.
 
 Flagpole is licensed under the [GNU GPL v3 or later](LICENSE). Flag artwork:
 [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0),
-[Circle Flags](https://github.com/HatScripts/circle-flags) (MIT),
-[flag-icons](https://github.com/lipis/flag-icons) (MIT), and the Breeze sets
-(CC-BY 4.0, with emblems adapted from Twemoji).
+[Circle Flags](https://github.com/HatScripts/circle-flags) (MIT), and the
+Breeze sets (CC-BY 4.0, with emblems adapted from Twemoji).
 Each set's license is included in its folder under `package/contents/flags/`.

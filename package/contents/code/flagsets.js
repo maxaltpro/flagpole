@@ -22,7 +22,6 @@ const defaultSetId = "breeze-rounded";
 const sets = [
     { id: "twemoji", name: "Twemoji", url: "https://github.com/jdecked/twemoji" },
     { id: "circle-flags", name: "Circle Flags", url: "https://github.com/HatScripts/circle-flags", layoutFlags: { "ara": "lang-ar", "epo": "lang-eo" } },
-    { id: "flag-icons", name: "Flag Icons", url: "https://github.com/lipis/flag-icons" },
     { id: "breeze", name: "Breeze", sizes: [16, 22, 32] },
     { id: "breeze-rounded", name: "Breeze Rounded", sizes: [16, 22, 32] },
 ];
