@@ -8,8 +8,9 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 
 - `package/`: the widget, a `Plasma/Applet` package with the id
   `pro.maxalt.flagpole`.
-  - `contents/ui/main.qml`: the widget. `FlagIcon.qml`: one flag, with an
-    optional label badge. `configGeneral.qml`: the settings page.
+  - `contents/ui/main.qml`: the widget. `FlagIcon.qml`: what it shows for a
+    layout: the flag, optionally with the label over it, or the label alone
+    when the set has no flag. `configGeneral.qml`: the settings page.
   - `contents/code/flagsets.js`: the flag sets (id, name, project URL, fixed
     sizes, extra flags for layouts without a country). `layoutmap.js`: XKB
     layout names to region codes.

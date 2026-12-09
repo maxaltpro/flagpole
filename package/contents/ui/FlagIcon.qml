@@ -6,13 +6,15 @@
 import QtQuick
 
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.workspace.components as WorkspaceComponents
 
 import "../code/flagsets.js" as FlagSets
 
 /*
- * Vector flag for an XKB layout, taken from one of the bundled flag sets.
- * `valid` is false when the set has no flag for the layout.
+ * What the widget shows for an XKB layout: its vector flag from one of the
+ * bundled flag sets, optionally with its label in a badge over the corner, or
+ * the label alone when the set has no flag for the layout.
  *
  * The flag is a plain Image rather than Kirigami.Icon: Kirigami.Icon reports
  * itself valid even when the file is missing, and could tint the flag. It sits
@@ -26,10 +28,12 @@ Item {
     property string layout
     /* Flag set id, see flagsets.js */
     property string flagSet: FlagSets.defaultSetId
-    /* Text shown in a badge over the flag's corner, if any */
-    property string badgeText
+    /* The layout's short label, e.g. "us" */
+    property string label
+    /* Whether to show the label over the flag */
+    property bool showLabel
 
-    readonly property bool valid: image.status === Image.Ready
+    readonly property bool hasFlag: image.status === Image.Ready
 
     /*
      * A set drawn for fixed icon sizes is shown at a standard icon size,
@@ -63,8 +67,8 @@ Item {
         readonly property real iconBox: root.fixedSizes ? root.iconSize : Math.min(root.width, root.height)
         x: Math.round((root.width + iconBox) / 2 - width)
         y: Math.round((root.height + iconBox) / 2 - height)
-        visible: root.badgeText !== ""
-        text: root.badgeText
+        visible: root.showLabel && root.hasFlag
+        text: root.label
         icon: image
 
         /*
@@ -80,5 +84,20 @@ Item {
                 badge.horizontalPadding = Kirigami.Units.smallSpacing / 2;
             }
         }
+    }
+
+    PlasmaComponents3.Label {
+        anchors.centerIn: parent
+        width: Math.min(root.width, root.height)
+        height: width
+
+        visible: !root.hasFlag
+
+        font.pointSize: height || Kirigami.Theme.defaultFont.pointSize
+        fontSizeMode: Text.Fit
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        text: root.label
+        textFormat: Text.PlainText
     }
 }

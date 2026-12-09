@@ -2,10 +2,11 @@
  * SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
+pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
@@ -21,48 +22,53 @@ KCM.SimpleKCM {
 
     KeyboardLayout { id: keyboardLayout }
 
-    readonly property var currentLayout: keyboardLayout.layoutsList.length ? keyboardLayout.layoutsList[keyboardLayout.layout]
-                                                                           : { shortName: "", displayName: "", longName: "" }
-    readonly property string labelText: currentLayout.displayName || currentLayout.shortName
-
     Kirigami.FormLayout {
-        RowLayout {
+        /* The configured layouts as the widget will show them */
+        Rectangle {
+            Kirigami.FormData.label: i18nc("@label", "Preview:")
+            Layout.fillWidth: true
+            implicitWidth: layouts.implicitWidth + 2 * Kirigami.Units.largeSpacing
+            implicitHeight: 2 * Kirigami.Units.iconSizes.smallMedium
+            /* cornerRadius needs Kirigami 6.2; earlier versions get square corners. */
+            radius: Kirigami.Units.cornerRadius ?? 0
+            Kirigami.Theme.colorSet: Kirigami.Theme.View
+            Kirigami.Theme.inherit: false
+            color: Kirigami.Theme.backgroundColor
+            border.color: Qt.alpha(Kirigami.Theme.textColor, Kirigami.Theme.frameContrast)
+
+            Row {
+                id: layouts
+                anchors.centerIn: parent
+                spacing: Kirigami.Units.largeSpacing
+
+                Repeater {
+                    model: keyboardLayout.layoutsList
+
+                    FlagIcon {
+                        required property var modelData
+                        width: Kirigami.Units.iconSizes.smallMedium
+                        height: width
+                        layout: modelData.shortName
+                        label: modelData.displayName || modelData.shortName
+                        flagSet: root.cfg_flagSet
+                        showLabel: root.cfg_showLabel
+                    }
+                }
+            }
+        }
+
+        QQC2.ComboBox {
             Kirigami.FormData.label: i18nc("@label:listbox", "Flag icons:")
-            spacing: Kirigami.Units.smallSpacing
-
-            QQC2.ComboBox {
-                model: FlagSets.sets
-                textRole: "name"
-                valueRole: "id"
-                /*
-                 * Not indexOfValue(): it returns -1 until the model is loaded and
-                 * the binding is not re-evaluated afterwards, so the saved set
-                 * would show as the first one.
-                 */
-                currentIndex: Math.max(0, FlagSets.sets.findIndex(set => set.id === root.cfg_flagSet))
-                onActivated: root.cfg_flagSet = currentValue
-            }
-
-            /* The current layout as the widget will show it */
-            FlagIcon {
-                id: preview
-                Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                layout: root.currentLayout.shortName
-                flagSet: root.cfg_flagSet
-                badgeText: root.cfg_showLabel ? root.labelText : ""
-                visible: valid
-            }
-            Kirigami.Icon {
-                Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
-                source: "emblem-warning"
-                visible: !preview.visible
-            }
-            QQC2.Label {
-                text: i18nc("@info:placeholder Make this translation as short as possible", "No flag available")
-                visible: !preview.visible
-            }
+            model: FlagSets.sets
+            textRole: "name"
+            valueRole: "id"
+            /*
+             * Not indexOfValue(): it returns -1 until the model is loaded and
+             * the binding is not re-evaluated afterwards, so the saved set
+             * would show as the first one.
+             */
+            currentIndex: Math.max(0, FlagSets.sets.findIndex(set => set.id === root.cfg_flagSet))
+            onActivated: root.cfg_flagSet = currentValue
         }
 
         /* Where the chosen set comes from */

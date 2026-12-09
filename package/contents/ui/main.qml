@@ -11,7 +11,6 @@ import QtQuick
 
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.workspace.components
 import org.kde.kirigami as Kirigami
 
@@ -85,32 +84,12 @@ PlasmoidItem {
         }
 
         FlagIcon {
-            id: flag
-
             anchors.fill: parent
 
             layout: switcher.layoutNames.shortName
+            label: switcher.layoutNames.displayName || switcher.layoutNames.shortName
             flagSet: root.flagSet
-            badgeText: root.showLabel ? label.text : ""
-            visible: valid
-        }
-
-        PlasmaComponents3.Label {
-            id: label
-
-            anchors.centerIn: parent
-            width: Math.min(switcher.width, switcher.height)
-            height: width
-
-            /* For layouts without a flag in the set */
-            visible: !flag.valid
-
-            font.pointSize: height || Kirigami.Theme.defaultFont.pointSize
-            fontSizeMode: Text.Fit
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-            text: switcher.layoutNames.displayName || switcher.layoutNames.shortName
-            textFormat: Text.PlainText
+            showLabel: root.showLabel
         }
     }
 }
