@@ -1,8 +1,12 @@
 # Flagpole
 
 Keyboard layout indicator for the KDE Plasma 6 panel, with sharp vector
-country flags. It works like the built-in indicator: click or scroll to switch
-layouts, right-click to pick one from a menu.
+country flags.
+
+**Plasma's built-in indicator draws its flags as emoji: font characters that
+turn blurry at panel size.** Flagpole shows real vector flags instead, crisp at
+every size. Otherwise it works like the built-in indicator: click or scroll to
+switch layouts, right-click to pick one from a menu.
 
 ## Flag sets
 
