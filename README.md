@@ -1,14 +1,10 @@
 # Flagpole
 
-Sharp vector country flags for the KDE Plasma 6 keyboard layout indicator,
-instead of the blurry emoji flags Plasma shows by default.
-
-Flagpole works like the built-in indicator: click or scroll it to switch
-layouts, or right-click it to pick one from a menu with each layout's flag.
+Keyboard layout indicator for the KDE Plasma 6 panel, with sharp vector
+country flags. It works like the built-in indicator: click or scroll to switch
+layouts, right-click to pick one from a menu.
 
 ## Flag sets
-
-Pick one of four sets in the widget's settings:
 
 <p>
 <picture>
@@ -17,19 +13,11 @@ Pick one of four sets in the widget's settings:
 </picture>
 </p>
 
-The two Breeze sets are drawn for Flagpole to match Plasma's Breeze icon theme:
-Breeze colors and shading, and flags that stay sharp at the icon sizes the
-system tray uses. The rounded corners are like Twemoji's; they need Qt 6.7 or
-later, and older versions show them square.
-
-Layouts without a flag in the chosen set, such as Braille or Latin American,
-show their text label instead. Circle flags also has flags for the Arabic and
-Esperanto layouts.
+The Breeze sets are drawn to match Plasma's Breeze icons. Their rounded corners
+need Qt 6.7; older versions show them square. Layouts without a flag, such as
+Braille, show their label instead.
 
 ## Label over flag
-
-Like the built-in indicator, Flagpole can show the layout's label over the
-flag:
 
 <p>
 <picture>
@@ -38,7 +26,7 @@ flag:
 </picture>
 </p>
 
-Both settings are in the widget's configuration page:
+Both options are in the widget's settings:
 
 <p>
 <picture>
@@ -51,37 +39,27 @@ Both settings are in the widget's configuration page:
 
 Flagpole needs KDE Plasma 6.0 or later.
 
-1. Download this repository and open a terminal in its folder.
-2. Install the widget:
+1. Download this repository and run `tools/install.sh` in its folder. This
+   restarts Plasma's desktop shell, so the panels flicker for a moment.
+2. Right-click the system tray's arrow → **Configure System Tray…** →
+   **Entries**. Set **Flagpole** to *Shown when relevant* and **Keyboard
+   Layout** to *Disabled*.
 
-   ```sh
-   tools/install.sh
-   ```
-
-   This restarts Plasma's desktop shell, so the panels flicker for a moment.
-3. Right-click the system tray's arrow → **Configure System Tray…** → **Entries**.
-   Set **Flagpole** to *Shown when relevant* and **Keyboard Layout** to *Disabled*.
-
-To update, run `tools/install.sh` again from a newer copy. Your settings are kept.
-
-To uninstall, run `kpackagetool6 -t Plasma/Applet -r pro.maxalt.flagpole`, log
-out and back in, and set **Keyboard Layout** back to *Shown when relevant*.
+To update, run `tools/install.sh` from a newer copy; your settings are kept. To
+uninstall, run `kpackagetool6 -t Plasma/Applet -r pro.maxalt.flagpole`, log out
+and back in, and set **Keyboard Layout** back to *Shown when relevant*.
 
 ## Development
 
-- `tools/install.sh` also works for trying out changes: it copies the working
-  copy over the installed widget and restarts the shell.
-- `python3 tools/flags` makes the flag sets in `package/contents/flags/`. It
-  downloads Twemoji and Circle Flags at the releases pinned in
-  `tools/flags/upstream.py`, keeping only the flags of countries that have an
-  XKB keyboard layout, since the widget cannot show any other. Then it draws
-  the two Breeze sets, taking the emblems that are too detailed to draw from
-  Twemoji. It needs Python 3.11 or later and nothing else.
+- `tools/install.sh` also installs the working copy for testing.
+- `python3 tools/flags` makes the flag sets. It downloads Twemoji and Circle
+  Flags at the releases pinned in `tools/flags/upstream.py` and draws the
+  Breeze sets. It needs Python 3.11 or later and nothing else.
 
 ## License
 
 Flagpole is licensed under the [GNU GPL v3 or later](LICENSE). Flag artwork:
 [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0),
 [Circle Flags](https://github.com/HatScripts/circle-flags) (MIT), and the
-Breeze sets (CC-BY 4.0, with emblems adapted from Twemoji).
-Each set's license is included in its folder under `package/contents/flags/`.
+Breeze sets (CC-BY 4.0, emblems adapted from Twemoji). Each set's license is in
+its folder under `package/contents/flags/`.
