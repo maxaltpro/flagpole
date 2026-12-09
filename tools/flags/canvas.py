@@ -25,11 +25,12 @@ from svgpath import (
 
 Point = tuple[float, float]
 
-# The flag's rectangle, in pixels, for each icon size: about 3:2 and nearly
-# as wide as the icon, like the Breeze status icons beside it in the system
-# tray, and centered on whole pixels where the size allows (15 px wide at 16
-# keeps 3:2 instead).
-FLAG_SIZES = {16: (15, 10), 22: (20, 14), 32: (30, 20)}
+# The flag's rectangle, in pixels, for each icon size: about as big as the
+# Breeze status icons beside it in the system tray (the Wi-Fi icon is 20x16 at
+# 22), so that the label badge leaves enough of it in view, and with thirds
+# landing on whole pixels where possible. An odd margin leaves the flag half a
+# pixel off center.
+FLAG_SIZES = {16: (15, 10), 22: (21, 15), 32: (30, 21)}
 
 # The inner radius of a regular five-pointed star.
 PENTAGRAM = 0.381966
