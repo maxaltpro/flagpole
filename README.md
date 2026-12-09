@@ -71,13 +71,12 @@ out and back in, and set **Keyboard Layout** back to *Shown when relevant*.
 
 - `tools/install.sh` also works for trying out changes: it copies the working
   copy over the installed widget and restarts the shell.
-- `tools/fetch-flags.sh` downloads the flag sets into `package/contents/flags/`.
-  The versions are pinned at the top of the script. It keeps only the flags of
-  countries that have an XKB keyboard layout, since the widget cannot show
-  any other.
-- `tools/breeze-flags` draws the two Breeze sets, taking the emblems that are
-  too detailed to draw from the Twemoji set: run `python3 tools/breeze-flags`
-  after `tools/fetch-flags.sh`. It needs Python 3.11 or later and nothing else.
+- `python3 tools/flags` makes the flag sets in `package/contents/flags/`. It
+  downloads Twemoji and Circle Flags at the releases pinned in
+  `tools/flags/upstream.py`, keeping only the flags of countries that have an
+  XKB keyboard layout, since the widget cannot show any other. Then it draws
+  the two Breeze sets, taking the emblems that are too detailed to draw from
+  Twemoji. It needs Python 3.11 or later and nothing else.
 
 ## License
 

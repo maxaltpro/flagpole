@@ -16,24 +16,25 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
   - `contents/config/main.xml`: the settings and their defaults.
   - `contents/flags/<set>/`: the flags as `.svg`, plus the set's `LICENSE`.
 - `tools/install.sh`: installs or updates the widget for the current user.
-- `tools/fetch-flags.sh`: downloads the upstream flag sets.
-- `tools/breeze-flags/`: draws the two Breeze sets.
+- `tools/flags/`: makes the flag sets.
 - `docs/`: the README screenshots.
 
 ## Flag sets
 
 - Everything under `package/contents/flags/` is generated: never edit it by
-  hand. Change the script that produces it, rerun it, and commit both
-  together.
-- `tools/fetch-flags.sh` fetches Twemoji and Circle Flags at the versions
-  pinned at its top. It keeps only countries that have an XKB layout.
-- `python3 tools/breeze-flags` writes `breeze` and `breeze-rounded`. It needs
-  Python 3.11 or later and only the standard library. It takes emblems from
-  the Twemoji set, so run `tools/fetch-flags.sh` first.
-  - The flags are drawn on the pixel grid of each icon size (16, 22, 32,
-    `FLAG_SIZES` in `canvas.py`). `FlagIcon.qml` picks the size with
+  hand. Change `tools/flags`, rerun it, and commit both together.
+- `python3 tools/flags [SET...]` makes the sets: `twemoji`, `circle-flags` and
+  `breeze`, all by default. It needs Python 3.11 or later and only the
+  standard library.
+  - Twemoji and Circle Flags are downloaded at the releases pinned in
+    `upstream.py`. Only countries that have an XKB layout are kept.
+  - `breeze` draws both Breeze sets (`breeze.py`), with emblems from the
+    Twemoji set in the package. `flags.py` picks them by element number, so
+    check those when updating Twemoji; `--dump CODE` lists them.
+  - The Breeze flags are drawn on the pixel grid of each icon size (16, 22,
+    32, `FLAG_SIZES` in `canvas.py`). `FlagIcon.qml` picks the size with
     `Kirigami.Units.iconSizes.roundedIconSize` and shows it unscaled.
-  - New flags go in `flags.py`, registered with `@flag`.
+  - New Breeze flags go in `flags.py`, registered with `@flag`.
 - A new set needs an entry in `flagsets.js`, a `LICENSE` in its folder, and a
   credit in the README's License section.
 - The default set is `defaultSetId` in `flagsets.js` and the `flagSet` default
@@ -53,8 +54,7 @@ desktop: ask before you run it in someone's session.
 
 Checks:
 
-- Python: `ruff format --check tools/breeze-flags` and
-  `ruff check tools/breeze-flags`.
+- Python: `ruff format --check tools/flags` and `ruff check tools/flags`.
 - Shell: `shellcheck -S warning tools/*.sh`.
 - QML: `qmllint`. The only expected warnings are unqualified access to the
   `i18n` functions, which Plasma's localization context provides.

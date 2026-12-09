@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 """The Twemoji flag set in package/contents/flags/twemoji, the source of the
-emblems too detailed to draw here (fetched by tools/fetch-flags.sh)."""
+emblems too detailed to draw in the Breeze sets."""
 
 from __future__ import annotations
 
@@ -10,11 +10,9 @@ import functools
 from pathlib import Path
 
 from svgfile import Node, read_svg
+from upstream import TWEMOJI
 
-# The Twemoji release the element numbers in flags.py refer to.
-VERSION = "17.0.3"
-
-# The set's folder; __main__.py sets it from the repository root.
+# The set's folder; __main__.py sets it.
 directory = Path()
 
 
@@ -25,15 +23,12 @@ def elements(code: str) -> list[Node]:
 
 
 def license_text() -> str:
-    """Makes sure the Twemoji set is the release flags.py was written against,
-    since it picks Twemoji elements by number, and returns the license text
-    that follows its credits."""
+    """Makes sure the Twemoji set is the pinned release, which flags.py picks
+    elements from by number, and returns the license text that follows its
+    credits."""
     text = (directory / "LICENSE").read_bytes().decode()
-    if not text.startswith(f"Twemoji {VERSION},"):
-        raise ValueError(
-            f"the Twemoji set is not release {VERSION}: check the element numbers "
-            "in flags.py, then update twemoji.VERSION"
-        )
+    if not text.startswith(f"Twemoji {TWEMOJI},"):
+        raise ValueError(f"the Twemoji set is not release {TWEMOJI}: make it first")
     _, separator, after = text.partition("\n-----\n")
     if not separator:
         raise ValueError("no license text in the Twemoji set's LICENSE")
