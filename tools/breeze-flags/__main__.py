@@ -35,7 +35,7 @@ from svgpath import parse_path, subpaths
 SIZES = (16, 22, 32)
 
 # The flag sets generated: the same flags, square or rounded. The corner
-# radius is a fraction of the width of a 3:2 flag at each size, so that
+# radius is a fraction of the width of a rectangular flag at each size, so that
 # square flags are rounded alike.
 SETS = (
     ("breeze", 0.0),
