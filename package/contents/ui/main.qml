@@ -26,15 +26,22 @@ PlasmoidItem {
     toolTipMainText: Plasmoid.title
     toolTipSubText: "" /* set by fullRepresentation */
 
+    // metadata.json names the icon as a file in the package, which only the
+    // widget explorer and, since Plasma 6.7, the About page can find
+    // (https://bugs.kde.org/show_bug.cgi?id=509896). The system tray's list of
+    // entries needs an icon name or an absolute path.
+    Plasmoid.icon: root.localPath("icons/flagpole.svg")
+
     readonly property bool inEmbeddedContainment: Plasmoid.containment.containmentType === PlasmaCore.Containment.CustomEmbedded
 
-    /* Local path of a layout's flag file, for QIcon-based APIs (menu actions) */
+    // APIs that load icons by name or path do not accept URLs.
+    function localPath(path: string): string {
+        return decodeURIComponent(Qt.resolvedUrl("../" + path).toString().replace(/^file:\/\//, ""));
+    }
+
     function flagFilePath(layout: string): string {
         const path = FlagSets.flagPath(root.flagSet, layout, Kirigami.Units.iconSizes.small);
-        if (!path) {
-            return "";
-        }
-        return decodeURIComponent(Qt.resolvedUrl("../" + path).toString().replace(/^file:\/\//, ""));
+        return path ? root.localPath(path) : "";
     }
 
     fullRepresentation: KeyboardLayoutSwitcher {

@@ -16,6 +16,9 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     layout names to region codes.
   - `contents/config/main.xml`: the settings and their defaults.
   - `contents/flags/<set>/`: the flags as `.svg`, plus the set's `LICENSE`.
+  - `contents/icons/flagpole.svg`: the widget's icon, on the 48 px grid of
+    the Breeze app icons. `metadata.json` names it as `/icons/flagpole.svg`,
+    a path within `contents/`; `main.qml` also sets it as `Plasmoid.icon`.
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/flags/`: makes the flag sets.
 - `docs/`: the README screenshots.

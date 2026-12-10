@@ -13,7 +13,7 @@
         "Copyright": "© 2026 Maxim Altoukhov",
         "Description": "Keyboard layout indicator with vector country flags",
         "EnabledByDefault": true,
-        "Icon": "input-keyboard",
+        "Icon": "/icons/flagpole.svg",
         "Id": "pro.maxalt.flagpole",
         "License": "GPL-3.0-or-later",
         "Name": "Flagpole",
