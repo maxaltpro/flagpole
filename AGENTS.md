@@ -63,12 +63,13 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 
 ## Compatibility
 
-Flagpole supports Plasma 6.0 and later (`X-Plasma-API-Minimum-Version`). Do
-not use a newer API without a fallback. The rounded Breeze set uses an SVG
-mask, which needs Qt 6.7. Earlier versions show the set with square corners.
+Flagpole supports the Plasma, KDE Frameworks and Qt of the newest Kubuntu LTS
+release and later: Plasma 6.6, Frameworks 6.24 and Qt 6.10 in Kubuntu 26.04.
+Plasma's minimum is `X-Plasma-API-Minimum-Version` in `metadata.json`, written
+as `x.y.0`. Do not use a newer API without a version check and a fallback.
 
 Plasma's `BadgeOverlay`, the label badge, is a `Kirigami.Badge` since Plasma
-6.7 and a plain `Rectangle` before. Set only the properties both have, or check
+6.7 and a plain `Rectangle` in 6.6. Set only the properties both have, or check
 for the property first: assigning one that does not exist fails to load the
 widget.
 

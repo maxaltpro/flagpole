@@ -22,11 +22,10 @@ switch layouts, right-click to pick one from a menu.
 </picture>
 </p>
 
-The Breeze sets are drawn to match Plasma's Breeze icons. Their rounded corners
-need Qt 6.7; older versions show them square. Each layout shows the flag of the
-country it belongs to or comes from, such as Mexico's for Latin American Spanish;
-Esperanto shows its own flag. Layouts without a country, such as a custom
-layout, show their label instead.
+The Breeze sets are drawn to match Plasma's Breeze icons. Each layout shows
+the flag of the country it belongs to or comes from, such as Mexico's for Latin
+American Spanish; Esperanto shows its own flag. Layouts without a country, such
+as a custom layout, show their label instead.
 
 ## Label over flag
 
@@ -48,7 +47,7 @@ Both options are in the widget's settings:
 
 ## Installation
 
-Flagpole needs KDE Plasma 6.0 or later.
+Flagpole needs KDE Plasma 6.6 or later.
 
 1. Download this repository and run `tools/install.sh` in its folder. This
    restarts Plasma's desktop shell, so the panels flicker for a moment.

@@ -27,8 +27,7 @@ KCM.SimpleKCM {
             Layout.fillWidth: true
             implicitWidth: layouts.implicitWidth + 2 * Kirigami.Units.largeSpacing
             implicitHeight: 2 * Kirigami.Units.iconSizes.smallMedium
-            // cornerRadius needs Kirigami 6.2; earlier versions get square corners.
-            radius: Kirigami.Units.cornerRadius ?? 0
+            radius: Kirigami.Units.cornerRadius
             Kirigami.Theme.colorSet: Kirigami.Theme.View
             Kirigami.Theme.inherit: false
             color: Kirigami.Theme.backgroundColor

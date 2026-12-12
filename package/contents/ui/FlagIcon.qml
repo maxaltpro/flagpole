@@ -58,8 +58,8 @@ Item {
         // Since Plasma 6.7, BadgeOverlay has no padding, to save space; a little
         // keeps the text off the badge's rounded ends. The built-in widget's
         // padding of smallSpacing would make the badge as wide as a small flag.
-        // Earlier versions pad the text themselves and have no padding property,
-        // so setting it in a binding would fail to load the widget.
+        // In Plasma 6.6 it pads the text itself and has no padding property, so
+        // setting the property in a binding would fail to load the widget.
         Component.onCompleted: {
             if (badge.horizontalPadding !== undefined) {
                 badge.horizontalPadding = Kirigami.Units.smallSpacing / 2;
