@@ -105,6 +105,9 @@ Checks:
   documentation comments (`/*! */`, `/** */`, docstrings), change history or
   commented-out code. A workaround links the upstream bug, if there is one. The
   only marker is `TODO:`.
+- The description in `metadata.json` has at most six words and says what the
+  widget does, not how it is built. The README and the GitHub repository repeat
+  it.
 - Every user-visible string goes through `i18nc` with a context. No emoji.
 - Changes to how things look need the maintainer's visual review before they
   are committed. This covers flag artwork, the widget, the settings page and
