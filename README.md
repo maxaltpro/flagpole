@@ -1,3 +1,8 @@
+<!--
+    SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+    SPDX-License-Identifier: CC0-1.0
+-->
+
 # Flagpole
 
 Keyboard layout indicator for the KDE Plasma 6 panel, with sharp vector

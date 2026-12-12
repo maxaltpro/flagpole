@@ -1,3 +1,8 @@
+<!--
+    SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+    SPDX-License-Identifier: CC0-1.0
+-->
+
 # AGENTS.md
 
 Flagpole is a keyboard layout indicator for the KDE Plasma 6 panel that shows
@@ -22,6 +27,8 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/flags/`: makes the flag sets.
 - `docs/`: the README screenshots.
+- `LICENSES/` and `REUSE.toml`: licensing, per the REUSE specification.
+  `LICENSE` repeats the GPL for GitHub, which looks for it there.
 
 ## Flag sets
 
@@ -39,8 +46,8 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     32, `FLAG_SIZES` in `canvas.py`). `FlagIcon.qml` picks the size with
     `Kirigami.Units.iconSizes.roundedIconSize` and shows it unscaled.
   - New Breeze flags go in `flags.py`, registered with `@flag`.
-- A new set needs an entry in `flagsets.js`, a `LICENSE` in its folder, and a
-  credit in the README's License section.
+- A new set needs an entry in `flagsets.js`, a `LICENSE` in its folder, an
+  annotation in `REUSE.toml`, and a credit in the README's License section.
 - The default set is `defaultSetId` in `flagsets.js` and the `flagSet` default
   in `config/main.xml`. Keep the two the same.
 
@@ -73,9 +80,14 @@ Checks:
 - Commits follow Conventional Commits, `type(scope): description`. The scopes
   in use are `ui`, `flags`, `tools` and `metadata`. README and screenshot
   changes use `docs`.
+<!-- REUSE-IgnoreStart -->
 - Every source file starts with SPDX headers:
   `SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>` and
-  `SPDX-License-Identifier: GPL-3.0-or-later`.
+  `SPDX-License-Identifier: GPL-3.0-or-later` (CC0-1.0 for documentation and
+  repository tooling, such as the CI workflow and `.gitignore`). The years
+  become a range, as in "2026–2028", once the project spans several. Files that
+  cannot hold comments, and the flags, are annotated in `REUSE.toml`.
+<!-- REUSE-IgnoreEnd -->
 - Follow the style of the surrounding code. Comments explain why, not what.
   Every user-visible string goes through `i18nc` with a context. No emoji.
 - Changes to how things look need the maintainer's visual review before they
