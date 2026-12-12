@@ -88,8 +88,13 @@ Checks:
   become a range, as in "2026–2028", once the project spans several. Files that
   cannot hold comments, and the flags, are annotated in `REUSE.toml`.
 <!-- REUSE-IgnoreEnd -->
-- Follow the style of the surrounding code. Comments explain why, not what.
-  Every user-visible string goes through `i18nc` with a context. No emoji.
+- Follow the style of the surrounding code.
+- Comments explain why, not what; obvious code gets none. They are line
+  comments (`//`, `#`) in full sentences, with American spelling. No
+  documentation comments (`/*! */`, `/** */`, docstrings), change history or
+  commented-out code. A workaround links the upstream bug, if there is one. The
+  only marker is `TODO:`.
+- Every user-visible string goes through `i18nc` with a context. No emoji.
 - Changes to how things look need the maintainer's visual review before they
   are committed. This covers flag artwork, the widget, the settings page and
   the screenshots. Render previews and leave the change uncommitted.

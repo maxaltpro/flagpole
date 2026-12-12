@@ -1,10 +1,6 @@
-/*
- * SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
- * SPDX-License-Identifier: GPL-3.0-or-later
- *
- * Behavior follows the built-in Keyboard Layout widget
- * (plasma-desktop/applets/keyboardlayout); only the flags differ.
- */
+// SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -16,6 +12,8 @@ import org.kde.kirigami as Kirigami
 
 import "../code/flagsets.js" as FlagSets
 
+// The widget behaves like the built-in Keyboard Layout widget
+// (plasma-desktop/applets/keyboardlayout); only the flags differ.
 PlasmoidItem {
     id: root
 
@@ -24,7 +22,8 @@ PlasmoidItem {
 
     preferredRepresentation: fullRepresentation
     toolTipMainText: Plasmoid.title
-    toolTipSubText: "" /* set by fullRepresentation */
+    // The full representation sets it.
+    toolTipSubText: ""
 
     // metadata.json names the icon as a file in the package, which only the
     // widget explorer and, since Plasma 6.7, the About page can find
@@ -62,7 +61,6 @@ PlasmoidItem {
             subText: root.toolTipSubText
         }
 
-        /* One context menu entry per layout */
         Instantiator {
             model: switcher.keyboardLayout.layoutsList
             delegate: PlasmaCore.Action {

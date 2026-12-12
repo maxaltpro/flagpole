@@ -1,7 +1,6 @@
-/*
- * SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
- * SPDX-License-Identifier: GPL-3.0-or-later
- */
+// SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -23,13 +22,12 @@ KCM.SimpleKCM {
     KeyboardLayout { id: keyboardLayout }
 
     Kirigami.FormLayout {
-        /* The configured layouts as the widget will show them */
         Rectangle {
             Kirigami.FormData.label: i18nc("@label", "Preview:")
             Layout.fillWidth: true
             implicitWidth: layouts.implicitWidth + 2 * Kirigami.Units.largeSpacing
             implicitHeight: 2 * Kirigami.Units.iconSizes.smallMedium
-            /* cornerRadius needs Kirigami 6.2; earlier versions get square corners. */
+            // cornerRadius needs Kirigami 6.2; earlier versions get square corners.
             radius: Kirigami.Units.cornerRadius ?? 0
             Kirigami.Theme.colorSet: Kirigami.Theme.View
             Kirigami.Theme.inherit: false
@@ -62,16 +60,13 @@ KCM.SimpleKCM {
             model: FlagSets.sets
             textRole: "name"
             valueRole: "id"
-            /*
-             * Not indexOfValue(): it returns -1 until the model is loaded and
-             * the binding is not re-evaluated afterwards, so the saved set
-             * would show as the first one.
-             */
+            // indexOfValue() returns -1 until the model is loaded, and the
+            // binding is not evaluated again afterward, so the saved set would
+            // show as the first one.
             currentIndex: Math.max(0, FlagSets.sets.findIndex(set => set.id === root.cfg_flagSet))
             onActivated: root.cfg_flagSet = currentValue
         }
 
-        /* Where the chosen set comes from */
         QQC2.Label {
             readonly property var flagSet: FlagSets.find(root.cfg_flagSet)
 

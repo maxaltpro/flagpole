@@ -1,17 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Makes Flagpole's flag sets in package/contents/flags/<set>/: fetches
-Twemoji and Circle Flags (upstream.py), and draws the two Breeze sets
-(breeze.py) from the Twemoji set.
-
-Usage, from the repository root:
-
-    python3 tools/flags [SET...]     make the given sets, all by default:
-                                     twemoji, circle-flags, breeze
-    python3 tools/flags --dump CODE  list a Twemoji flag's elements
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -25,7 +14,7 @@ import upstream
 
 FLAGS = Path(__file__).resolve().parents[2] / "package" / "contents" / "flags"
 
-# In the order they are made: the Breeze sets need the Twemoji set.
+# The order matters: the Breeze sets are drawn from the Twemoji set.
 MAKERS = {
     "twemoji": lambda: {"twemoji": upstream.twemoji()},
     "circle-flags": lambda: {"circle-flags": upstream.circle_flags()},
@@ -35,11 +24,11 @@ MAKERS = {
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="flags",
-        description=__doc__,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description="Makes Flagpole's flag sets in package/contents/flags/.",
     )
-    parser.add_argument("sets", nargs="*", metavar="SET", help=", ".join(MAKERS))
+    parser.add_argument(
+        "sets", nargs="*", metavar="SET", help=f"{', '.join(MAKERS)} (default: all)"
+    )
     parser.add_argument(
         "--dump", metavar="CODE", help="list a Twemoji flag's elements and exit"
     )

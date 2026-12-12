@@ -1,15 +1,13 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""SVG path data: parsing to absolute segments, formatting and transforming."""
-
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
 
-# One segment of a path in absolute coordinates: a command, one of M, L, C,
-# Q, A or Z (H, V, S and T are converted to L, C and Q), and its arguments.
+# A segment is a command and its arguments, in absolute coordinates. The command
+# is M, L, C, Q, A or Z: H, V, S and T are converted to L, C and Q.
 Segment = tuple[str, list[float]]
 
 COMMANDS = "MmLlHhVvCcSsQqTtAaZz"
@@ -60,9 +58,8 @@ class _Scanner:
         except ValueError:
             raise ValueError(f"bad number at {start} in path {s!r}") from None
 
+    # Arc flags may be written without a separator, as in "a1 1 0 01 1 1".
     def flag(self) -> float:
-        """Reads an arc flag, which may be written without a separator
-        ("a1 1 0 01 1 1")."""
         self.skip_separators()
         if self.i < len(self.s) and self.s[self.i] in "01":
             self.i += 1
@@ -71,11 +68,10 @@ class _Scanner:
 
 
 def parse_path(d: str) -> list[Segment]:
-    """Converts SVG path data to absolute segments."""
     p = _Scanner(d)
     segs: list[Segment] = []
-    cx = cy = sx = sy = 0.0  # current point, subpath start
-    qx = qy = 0.0  # last control point, for S and T
+    # The subpath starts at sx, sy. S and T mirror the last control point, qx, qy.
+    cx = cy = sx = sy = qx = qy = 0.0
     cmd = last = ""
     while p.more():
         ch = d[p.i]
@@ -135,7 +131,6 @@ def parse_path(d: str) -> list[Segment]:
 
 
 def subpaths(segs: list[Segment]) -> list[list[Segment]]:
-    """Splits segments at each move-to."""
     out: list[list[Segment]] = []
     for seg in segs:
         if seg[0] == "M" or not out:
@@ -151,7 +146,6 @@ def format_path(segs: list[Segment]) -> str:
 def transform_path(
     segs: list[Segment], sx: float, sy: float, dx: float, dy: float
 ) -> list[Segment]:
-    """Scales path segments by (sx, sy), then moves them by (dx, dy)."""
     out: list[Segment] = []
     for cmd, args in segs:
         a = list(args)
@@ -167,8 +161,6 @@ def transform_path(
 
 @dataclass
 class Box:
-    """An axis-aligned bounding box."""
-
     x0: float
     y0: float
     x1: float
@@ -194,9 +186,8 @@ def empty_box() -> Box:
     return Box(math.inf, math.inf, -math.inf, -math.inf)
 
 
+# The end and control points are a close enough bound for placing emblems.
 def path_box(segs: list[Segment]) -> Box:
-    """Bounds the segments' end and control points, a close enough bound for
-    placing emblems."""
     b = empty_box()
     for cmd, args in segs:
         if cmd == "A":
@@ -207,8 +198,8 @@ def path_box(segs: list[Segment]) -> Box:
     return b
 
 
+# Python's round() rounds half to even instead.
 def round_half_away(x: float) -> float:
-    """Rounds half away from zero; Python's round() rounds half to even."""
     t = math.trunc(x)
     if abs(x - t) >= 0.5:
         t += 1 if x > 0 else -1
@@ -216,7 +207,6 @@ def round_half_away(x: float) -> float:
 
 
 def num(v: float) -> str:
-    """Formats a coordinate compactly, with at most three decimals."""
     v = round_half_away(v * 1000) / 1000
     if v == 0:
         return "0"

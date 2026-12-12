@@ -1,10 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""The flag sets that come from other projects, at pinned releases. Files are
-renamed to region codes (us, de), and only the flags of countries that have an
-XKB layout are kept, since the widget cannot show any other (see
-layoutmap.js)."""
+# These sets come from other projects, at pinned releases. Their files are
+# renamed to region codes (us, de), and only the flags of countries that have an
+# XKB layout are kept, since the widget cannot show any other.
 
 from __future__ import annotations
 
@@ -19,18 +18,16 @@ from pathlib import Path
 TWEMOJI = "17.0.3"
 CIRCLE_FLAGS = "2.8.0"
 
-# A set's files, by path within its folder.
+# The keys are paths within the set's folder.
 Files = dict[str, bytes]
 
 
 def license_file(credits: list[str], text: str) -> str:
-    """A set's LICENSE: its credits, then the license text."""
     return "\n".join(credits) + "\n\n-----\n\n" + text
 
 
+# XKB_RULES overrides the rules file the layout names are read from.
 def regions() -> set[str]:
-    """The two-letter XKB layout names, i.e. the region codes the widget can
-    show. XKB_RULES overrides the rules file they are read from."""
     rules = Path(os.environ.get("XKB_RULES", "/usr/share/X11/xkb/rules/evdev.lst"))
     names: set[str] = set()
     in_layouts = False
@@ -44,9 +41,8 @@ def regions() -> set[str]:
     return names
 
 
+# `wanted` is a regular expression for the paths within the release.
 def github_release(repo: str, tag: str, wanted: str) -> Files:
-    """The files of a GitHub release whose paths, within the release, match
-    the regular expression `wanted`."""
     url = f"https://github.com/{repo}/archive/refs/tags/{tag}.tar.gz"
     files: Files = {}
     with (
@@ -69,8 +65,8 @@ def twemoji() -> Files:
     keep = regions()
     files: Files = {}
     for path, data in src.items():
-        # Files are named by code points; the regional indicators 1f1e6-1f1ff
-        # stand for a-z, e.g. 1f1fa-1f1f8.svg -> us.svg
+        # Files are named by code points. The regional indicators 1f1e6-1f1ff
+        # stand for a-z, so 1f1fa-1f1f8.svg is us.svg.
         if m := re.fullmatch(r"assets/svg/(.+)-(.+)\.svg", path):
             code = "".join(chr(int(cp, 16) - 0x1F1E6 + ord("a")) for cp in m.groups())
             if code in keep:
@@ -96,7 +92,7 @@ def circle_flags() -> Files:
     for path, data in src.items():
         if (m := re.fullmatch(r"flags/([^/]+)\.svg", path)) and m[1] in keep:
             files[f"{m[1]}.svg"] = data
-    # Language flags for layouts without a country, see flagsets.js
+    # flagsets.js uses these language flags for layouts without a country.
     files["lang-ar.svg"] = src["flags/language/ar.svg"]
     files["lang-eo.svg"] = src["flags/language/eo.svg"]
     credits = [

@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""How each flag is drawn. Colors are the flag's own; the canvas moves them
-to the Breeze palette. Twemoji elements are numbered as --dump lists them."""
+# The colors here are each flag's own; the canvas moves them to the Breeze
+# palette. Twemoji elements are numbered as --dump lists them.
 
 from __future__ import annotations
 
@@ -31,8 +31,6 @@ SPECS: dict[str, Spec] = {}
 
 
 def flag(code: str, square: bool = False) -> Callable[[Draw], Draw]:
-    """Registers the function that draws a flag."""
-
     def register(draw: Draw) -> Draw:
         SPECS[code] = Spec(draw, square)
         return draw
@@ -41,7 +39,6 @@ def flag(code: str, square: bool = False) -> Callable[[Draw], Draw]:
 
 
 def alternate(n: int, a: str, b: str) -> list[str]:
-    """n colors, a and b in turn."""
     return [b if i % 2 else a for i in range(n)]
 
 
@@ -154,7 +151,7 @@ def draw_cd(c: Canvas) -> None:
 @flag("ch", square=True)
 def draw_ch(c: Canvas) -> None:
     c.field("#da291c")
-    # Arms 6/32 of the height wide, the cross 20/32 across.
+    # The arms are 6/32 of the height wide, and the cross is 20/32 across.
     cx, cy = c.left + c.width / 2, c.top + c.height / 2
     w, length = snap_width(cy, 6 / 32 * c.height), snap_width(cy, 20 / 32 * c.height)
     x0, x1 = place(cx, length)
@@ -175,8 +172,8 @@ def draw_cm(c: Canvas) -> None:
 def draw_cn(c: Canvas) -> None:
     yellow = "#ffff00"
     c.field("#ee1c25")
-    # On a 30x20 grid: the large star at (5, 5), radius 3; the small ones
-    # radius 1, each pointing at the large one.
+    # On a 30x20 grid, the large star is at (5, 5) with a radius of 3. The small
+    # ones have a radius of 1 and point at it.
     bx, by = c.x(5 / 30), c.y(5 / 20)
     c.star_px(5, PENTAGRAM, bx, by, 3 / 20 * c.height, 0, yellow)
     for px, py in ((10, 2), (12, 4), (12, 7), (10, 9)):
@@ -277,7 +274,7 @@ def draw_gn(c: Canvas) -> None:
 def draw_gr(c: Canvas) -> None:
     blue = "#0d5eaf"
     b = c.hs(alternate(9, blue, WHITE))
-    # A square canton five stripes high, with a cross one stripe wide.
+    # The canton is square and five stripes high, its cross one stripe wide.
     side = b[5] - c.top
     c.rect_px(c.left, c.top, c.left + side, b[5], blue)
     c.rect_px(c.left, b[2], c.left + side, b[3], WHITE)
@@ -390,8 +387,9 @@ def draw_la(c: Canvas) -> None:
 
 @flag("lk")
 def draw_lk(c: Canvas) -> None:
-    # A one-pixel yellow border and divider, so they stay visible.
-    c.pin("#00534e", "#176839")  # teal, nearer the blues than the greens
+    # The yellow border and divider are one pixel wide, so that they stay visible.
+    # This teal is nearer the blues, but reads as a green.
+    c.pin("#00534e", "#176839")
     c.field("#ffbe29")
     g = round_half_away(4 / 36 * c.width)
     x, y0, y1 = c.left + 1, c.top + 1, bottom(c) - 1
@@ -435,7 +433,7 @@ def draw_me(c: Canvas) -> None:
 def draw_mk(c: Canvas) -> None:
     red, yellow = "#d20000", "#ffe600"
     c.field(red)
-    # Rays from the center to the edges, as on the Twemoji flag.
+    # The rays run from the center to the edges, as on the Twemoji flag.
     for ray in (
         (1, 0.4038, 1, 0.5962),
         (0, 0.4038, 0, 0.5962),
@@ -507,8 +505,8 @@ def draw_no(c: Canvas) -> None:
 
 @flag("np")
 def draw_np(c: Canvas) -> None:
-    # The two pennants, unstretched, the hoist on a pixel edge. The lighting
-    # follows the outline instead of the flag's rectangle.
+    # The two pennants are not stretched, and their hoist is on a pixel edge. The
+    # lighting follows the outline instead of the flag's rectangle.
     x0, x1 = 8.0, 27.796
     s = c.height / 26
     left = round_half_away(c.left + (c.width - (x1 - x0) * s) / 2)

@@ -1,8 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Reading the elements of source SVG files and writing them back out."""
-
 from __future__ import annotations
 
 import xml.etree.ElementTree as ET
@@ -14,14 +12,12 @@ from svgpath import Box, empty_box, format_path, parse_path, path_box
 
 @dataclass
 class Node:
-    """An element of a source SVG file."""
-
     name: str
     attrs: dict[str, str]
     children: list[Node] = field(default_factory=list)
 
+    # The attributes of a copy can be changed, but its children are shared.
     def copy(self) -> Node:
-        """A copy whose attributes can be changed; the children are shared."""
         return Node(self.name, dict(self.attrs), self.children)
 
     def float_attr(self, name: str) -> float:
@@ -41,14 +37,13 @@ def _node(e: ET.Element) -> Node:
 
 
 def read_svg(path: Path) -> list[Node]:
-    """Returns the top-level elements of an SVG file."""
     root = ET.fromstring(path.read_bytes())
     if _local(root.tag) != "svg":
         raise ValueError(f"{path}: not an SVG file")
     return [_node(e) for e in root]
 
 
-# The CSS color names that occur in the source files.
+# Only the CSS color names that occur in the source files are listed.
 NAMED_COLORS = {
     "navy": "#000080",
     "red": "#ff0000",
@@ -57,8 +52,8 @@ NAMED_COLORS = {
 }
 
 
+# The result is a lowercase #rrggbb, or empty for none or a reference.
 def norm_color(c: str) -> str:
-    """Returns a color as lowercase #rrggbb, or "" for none or a reference."""
     c = c.strip().lower()
     if c in NAMED_COLORS:
         return NAMED_COLORS[c]
@@ -69,10 +64,8 @@ def norm_color(c: str) -> str:
     return ""
 
 
+# Attributes that have no effect on how Qt renders the element are left out.
 def write_node(n: Node) -> str:
-    """Serializes an element, with its fill colors normalized, its path data
-    absolute, and without attributes that have no effect on how Qt renders
-    it."""
     out = ["<" + n.name]
     for name, value in n.attrs.items():
         if name in ("clip-rule", "id"):
@@ -92,7 +85,6 @@ def write_node(n: Node) -> str:
 
 
 def node_box(n: Node) -> Box:
-    """Bounds an element in its own coordinates."""
     match n.name:
         case "path":
             return path_box(parse_path(n.attrs.get("d", "")))

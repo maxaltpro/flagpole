@@ -1,8 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""The Twemoji flag set in package/contents/flags/twemoji, the source of the
-emblems too detailed to draw in the Breeze sets."""
+# The Twemoji set in the package is the source of the emblems too detailed to
+# draw in the Breeze sets.
 
 from __future__ import annotations
 
@@ -12,20 +12,18 @@ from pathlib import Path
 from svgfile import Node, read_svg
 from upstream import TWEMOJI
 
-# The set's folder; __main__.py sets it.
+# __main__.py sets the set's folder.
 directory = Path()
 
 
 @functools.cache
 def elements(code: str) -> list[Node]:
-    """The top-level elements of a Twemoji flag."""
     return read_svg(directory / f"{code}.svg")
 
 
+# This fails unless the set is the pinned release, since flags.py picks
+# elements from it by number.
 def license_text() -> str:
-    """Makes sure the Twemoji set is the pinned release, which flags.py picks
-    elements from by number, and returns the license text that follows its
-    credits."""
     text = (directory / "LICENSE").read_bytes().decode()
     if not text.startswith(f"Twemoji {TWEMOJI},"):
         raise ValueError(f"the Twemoji set is not release {TWEMOJI}: make it first")

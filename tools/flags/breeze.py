@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""The two Breeze sets, in the style of the stock Breeze icon theme: plain
-flags drawn on the pixel grid of each icon size, emblems too detailed to draw
-taken from the Twemoji set, and colors moved to the Breeze palette."""
+# The two Breeze sets follow the style of the stock Breeze icon theme: plain
+# flags are drawn on the pixel grid of each icon size, emblems too detailed to
+# draw come from the Twemoji set, and colors move to the Breeze palette.
 
 from __future__ import annotations
 
@@ -14,12 +14,12 @@ from svgfile import node_box
 from svgpath import parse_path, subpaths
 from upstream import TWEMOJI, Files, license_file
 
-# The same flags, square or rounded. The corner radius is a fraction of the
-# width of a rectangular flag at each size, so that square flags are rounded
-# alike.
+# Both sets have the same flags. The corner radius is a fraction of the width of
+# a rectangular flag at each size, so that square flags are rounded alike.
+# Twemoji flags have the same one: a radius of 4 on a flag 36 wide.
 SETS = (
     ("breeze", 0.0),
-    ("breeze-rounded", 4 / 36),  # as on Twemoji flags: a radius of 4 on a flag 36 wide
+    ("breeze-rounded", 4 / 36),
 )
 
 CREDITS = [
@@ -33,7 +33,6 @@ CREDITS = [
 
 
 def make() -> dict[str, Files]:
-    """Both sets, by id."""
     ccby = twemoji.license_text()
     missing = sorted(
         f.stem for f in twemoji.directory.glob("*.svg") if f.stem not in SPECS
@@ -56,8 +55,8 @@ def make() -> dict[str, Files]:
     return sets
 
 
+# flags.py picks a Twemoji flag's elements by the numbers this lists.
 def dump(code: str) -> None:
-    """Lists a Twemoji flag's top-level elements, for writing flags.py."""
     for i, n in enumerate(twemoji.elements(code)):
         b = node_box(n)
         info = ""

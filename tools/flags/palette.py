@@ -1,49 +1,47 @@
 # SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Moving flag colors to the Breeze palette."""
-
 from __future__ import annotations
 
 import math
 from typing import NamedTuple
 
-# The Breeze palette: the colors of the stock Breeze color schemes
+# The palette has the colors of the stock Breeze color schemes
 # (/usr/share/color-schemes/Breeze*.colors), which the colorful icons of the
 # Breeze icon theme also use. Every flag color moves to one of them.
 #
 # White becomes Cardboard Gray, not Paper White: Breeze icons draw white
 # surfaces, such as the paper of document icons, light gray with a lighter
 # top edge.
-BREEZE_NEUTRALS = [
-    "#eff0f1",  # Cardboard Gray
-    "#bdc3c7",  # Alternate Gray
-    "#7f8c8d",  # Coastal Fog
-    "#4d4d4d",  # Icon Gray
-    "#31363b",  # Charcoal Gray
-    "#232629",  # Shade Black
-]
-BREEZE_COLORS = [
-    "#da4453",  # Icon Red (negative text)
-    "#e74c3c",  # negative text (Breeze Classic)
-    "#b03745",  # negative text, darker variant
-    "#f67400",  # Beware Orange (neutral text)
-    "#c65c00",  # neutral text, darker variant
-    "#fdbc4b",  # Icon Yellow
-    "#2ecc71",  # positive text (Breeze Classic)
-    "#27ae60",  # Noble Fir (positive text)
-    "#176839",  # positive text, darker variant
-    "#93cee9",  # Hover Blue (Breeze Classic)
-    "#3daee9",  # Plasma Blue (focus, selection)
-    "#1d99f3",  # Icon Blue
-    "#2980b9",  # Abyss Blue (links)
-    "#1e5774",  # alternate selection background (Breeze Dark)
-    "#9b59b6",  # visited links
-]
+BREEZE_NEUTRALS = {
+    "Cardboard Gray": "#eff0f1",
+    "Alternate Gray": "#bdc3c7",
+    "Coastal Fog": "#7f8c8d",
+    "Icon Gray": "#4d4d4d",
+    "Charcoal Gray": "#31363b",
+    "Shade Black": "#232629",
+}
+BREEZE_COLORS = {
+    "Icon Red (negative text)": "#da4453",
+    "Negative text (Breeze Classic)": "#e74c3c",
+    "Negative text, darker variant": "#b03745",
+    "Beware Orange (neutral text)": "#f67400",
+    "Neutral text, darker variant": "#c65c00",
+    "Icon Yellow": "#fdbc4b",
+    "Positive text (Breeze Classic)": "#2ecc71",
+    "Noble Fir (positive text)": "#27ae60",
+    "Positive text, darker variant": "#176839",
+    "Hover Blue (Breeze Classic)": "#93cee9",
+    "Plasma Blue (focus, selection)": "#3daee9",
+    "Icon Blue": "#1d99f3",
+    "Abyss Blue (links)": "#2980b9",
+    "Alternate selection background (Breeze Dark)": "#1e5774",
+    "Visited links": "#9b59b6",
+}
 
 
 class Lab(NamedTuple):
-    lightness: float  # L
+    lightness: float
     a: float
     b: float
 
@@ -62,8 +60,9 @@ def _linear(c: float) -> float:
     return ((c + 0.055) / 1.055) ** 2.4
 
 
+# Oklab is Björn Ottosson's perceptual color space:
+# https://bottosson.github.io/posts/oklab/.
 def oklab(hex_color: str) -> Lab:
-    """Converts an sRGB color to Björn Ottosson's Oklab."""
     r, g, b = (_linear(c) for c in _hex_rgb(hex_color))
     l_ = math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b)
     m = math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b)
@@ -75,9 +74,9 @@ def oklab(hex_color: str) -> Lab:
     )
 
 
+# Lightness weighs half as much as hue and chroma, so that a dark blue becomes
+# a darker or lighter blue rather than a gray.
 def color_distance(p: Lab, q: Lab) -> float:
-    """Weighs lightness half as much as hue and chroma, so that a dark blue
-    becomes a darker or lighter blue rather than a gray."""
     return math.sqrt(
         0.25 * (p.lightness - q.lightness) * (p.lightness - q.lightness)
         + (p.a - q.a) * (p.a - q.a)
@@ -85,19 +84,18 @@ def color_distance(p: Lab, q: Lab) -> float:
     )
 
 
+# Grays move only to neutrals, and all other colors only to colors.
 def candidates(c: Lab) -> list[str]:
-    """The palette colors a color may move to: neutrals for grays, colors for
-    anything else."""
-    return BREEZE_NEUTRALS if c.chroma() < 0.04 else BREEZE_COLORS
+    palette = BREEZE_NEUTRALS if c.chroma() < 0.04 else BREEZE_COLORS
+    return list(palette.values())
 
 
+# The major colors (fields, stripes, plain shapes) get distinct palette colors,
+# so that they stay apart; the minor ones (emblem details) may merge. Pins
+# force a color.
 def map_colors(
     major: list[str], minor: list[str], pins: dict[str, str]
 ) -> dict[str, str]:
-    """Moves each of a flag's colors to the nearest palette color. The major
-    colors (fields, stripes, plain shapes) get distinct palette colors, so
-    that they stay apart; the minor ones (emblem details) may merge. Pins
-    force a color."""
     out = dict(pins)
     taken = set(pins.values())
     pairs = [
@@ -106,7 +104,7 @@ def map_colors(
         if c not in out
         for p in candidates(oklab(c))
     ]
-    pairs.sort(key=lambda pair: pair[2])  # stable, like the order of the loops
+    pairs.sort(key=lambda pair: pair[2])
     for src, dst, _ in pairs:
         if src not in out and dst not in taken:
             out[src] = dst
