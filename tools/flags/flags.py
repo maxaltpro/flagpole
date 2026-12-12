@@ -216,6 +216,16 @@ def draw_eg(c: Canvas) -> None:
     c.fit(rng(3, 9))
 
 
+@flag("epo")
+def draw_epo(c: Canvas) -> None:
+    # The canton is square and half the flag high.
+    green = "#009900"
+    c.field(green)
+    side = math.floor(c.height / 2)
+    c.rect_px(c.left, c.top, c.left + side, c.top + side, WHITE)
+    c.star_px(5, PENTAGRAM, c.left + side / 2, c.top + side / 2, 0.35 * side, 0, green)
+
+
 @flag("es")
 def draw_es(c: Canvas) -> None:
     c.hs(["#aa151b", "#f1bf00", "#aa151b"], 1, 2, 1)
@@ -226,6 +236,12 @@ def draw_es(c: Canvas) -> None:
 def draw_et(c: Canvas) -> None:
     c.hs(["#078930", "#fcdd09", "#da121a"])
     c.fit(rng(3, 4))
+
+
+@flag("eu")
+def draw_eu(c: Canvas) -> None:
+    c.field("#003399")
+    c.fit(els(1))
 
 
 @flag("fi")
@@ -480,6 +496,12 @@ def draw_mv(c: Canvas) -> None:
     c.fit(els(2))
 
 
+@flag("mx")
+def draw_mx(c: Canvas) -> None:
+    c.vs(["#006847", WHITE, "#ce1126"])
+    c.fit(rng(3, 10))
+
+
 @flag("my")
 def draw_my(c: Canvas) -> None:
     b = c.hs(alternate(14, "#cc0001", WHITE))
@@ -562,6 +584,12 @@ def draw_rs(c: Canvas) -> None:
 @flag("ru")
 def draw_ru(c: Canvas) -> None:
     c.hs([WHITE, "#0039a6", "#d52b1e"])
+
+
+@flag("sa")
+def draw_sa(c: Canvas) -> None:
+    c.field("#006c35")
+    c.fit(els(1))
 
 
 @flag("se")

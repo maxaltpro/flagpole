@@ -23,8 +23,10 @@ switch layouts, right-click to pick one from a menu.
 </p>
 
 The Breeze sets are drawn to match Plasma's Breeze icons. Their rounded corners
-need Qt 6.7; older versions show them square. Layouts without a flag, such as
-Braille, show their label instead.
+need Qt 6.7; older versions show them square. Each layout shows the flag of the
+country it belongs to or comes from, such as Mexico's for Latin American Spanish;
+Esperanto shows its own flag. Layouts without a country, such as a custom
+layout, show their label instead.
 
 ## Label over flag
 
@@ -70,5 +72,6 @@ and back in, and set **Keyboard Layout** back to *Shown when relevant*.
 Flagpole is licensed under the [GNU GPL v3 or later](LICENSE). Flag artwork:
 [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0),
 [Circle Flags](https://github.com/HatScripts/circle-flags) (MIT), and the
-Breeze sets (CC-BY 4.0, emblems adapted from Twemoji). Each set's license is in
-its folder under `package/contents/flags/`.
+Breeze sets (CC-BY 4.0, emblems adapted from Twemoji). Twemoji has no Esperanto
+flag, so Flagpole draws one in its style. Each set's license, which names such
+flags, is in its folder under `package/contents/flags/`.

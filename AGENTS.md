@@ -17,8 +17,7 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     layout: the flag, optionally with the label over it, or the label alone
     when the set has no flag. `configGeneral.qml`: the settings page.
   - `contents/code/flagsets.js`: the flag sets (id, name, project URL, fixed
-    sizes, extra flags for layouts without a country). `layoutmap.js`: XKB
-    layout names to region codes.
+    sizes). `layoutmap.js`: XKB layout names to flag names.
   - `contents/config/main.xml`: the settings and their defaults.
   - `contents/flags/<set>/`: the flags as `.svg`, plus the set's `LICENSE`.
   - `contents/icons/flagpole.svg`: the widget's icon, on the 48 px grid of
@@ -34,11 +33,22 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 
 - Everything under `package/contents/flags/` is generated: never edit it by
   hand. Change `tools/flags`, rerun it, and commit both together.
+- A layout's flag stands for the country the layout belongs to or comes
+  from, not the country of its user. Most XKB layouts are named after their
+  country's ISO 3166-1 code, and so are the flags; `layoutmap.js` maps the
+  other layouts, Esperanto to its own flag, `epo`. `tools/flags/layouts.py`
+  reads that list, with the XKB rules files, to know which flags each set
+  needs. Layouts without a country (`bqn`, `ancient`, `custom`) have no flag,
+  and the widget shows their label.
 - `python3 tools/flags [SET...]` makes the sets: `twemoji`, `circle-flags` and
   `breeze`, all by default. It needs Python 3.11 or later and only the
   standard library.
   - Twemoji and Circle Flags are downloaded at the releases pinned in
-    `upstream.py`. Only countries that have an XKB layout are kept.
+    `upstream.py`. Only the flags the widget can show are kept.
+  - A flag missing from one of those sets is drawn in its style by
+    `generated.py`, which the set's `LICENSE` credits: so far Twemoji's
+    Esperanto flag. The tool fails when a set lacks a flag that no one has
+    drawn.
   - `breeze` draws both Breeze sets (`breeze.py`), with emblems from the
     Twemoji set in the package. `flags.py` picks them by element number, so
     check those when updating Twemoji; `--dump CODE` lists them.

@@ -13,6 +13,12 @@ path = "package/contents/flags/twemoji/**"
 SPDX-FileCopyrightText = ["2019 Twitter, Inc and other contributors", "2024 jdecked and other contributors"]
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# Twemoji has no Esperanto flag, so tools/flags draws this one in its style.
+[[annotations]]
+path = "package/contents/flags/twemoji/epo.svg"
+SPDX-FileCopyrightText = "2026 Maxim Altoukhov <dev@maxalt.pro>"
+SPDX-License-Identifier = "CC-BY-4.0"
+
 [[annotations]]
 path = "package/contents/flags/circle-flags/**"
 SPDX-FileCopyrightText = "2024 HatScripts"

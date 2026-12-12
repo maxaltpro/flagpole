@@ -10,6 +10,7 @@ from __future__ import annotations
 import twemoji
 from canvas import FLAG_SIZES, Canvas
 from flags import SPECS
+from layouts import flag_names
 from svgfile import node_box
 from svgpath import parse_path, subpaths
 from upstream import TWEMOJI, Files, license_file
@@ -34,15 +35,14 @@ CREDITS = [
 
 def make() -> dict[str, Files]:
     ccby = twemoji.license_text()
-    missing = sorted(
-        f.stem for f in twemoji.directory.glob("*.svg") if f.stem not in SPECS
-    )
-    if missing:
+    wanted = flag_names()
+    if missing := sorted(wanted - SPECS.keys()):
         raise ValueError(
             f"no Breeze flag for {', '.join(missing)}: add them to flags.py"
         )
     sets: dict[str, Files] = {set_id: {} for set_id, _ in SETS}
-    for code, spec in sorted(SPECS.items()):
+    for code in sorted(wanted):
+        spec = SPECS[code]
         for size in FLAG_SIZES:
             c = Canvas(code, size, spec.square)
             spec.draw(c)
