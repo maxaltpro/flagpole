@@ -61,9 +61,11 @@ Item {
         // In Plasma 6.6 it pads the text itself and has no padding property, so
         // setting the property in a binding would fail to load the widget.
         Component.onCompleted: {
+            // qmllint disable missing-property
             if (badge.horizontalPadding !== undefined) {
                 badge.horizontalPadding = Kirigami.Units.smallSpacing / 2;
             }
+            // qmllint enable missing-property
         }
     }
 

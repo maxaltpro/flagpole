@@ -29,6 +29,7 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/flags/`: makes the flag sets.
 - `tools/translations.py`: updates the translations.
+- `tools/check.sh`: the checks to run before each commit.
 - `.github/workflows/ci.yml`: the CI workflow.
 - `docs/`: the README screenshots.
 - `LICENSES/` and `REUSE.toml`: licensing, per the REUSE specification.
@@ -94,7 +95,7 @@ as `x.y.0`. Do not use a newer API without a version check and a fallback.
 Plasma's `BadgeOverlay`, the label badge, is a `Kirigami.Badge` since Plasma
 6.7 and a plain `Rectangle` in 6.6. Set only the properties both have, or check
 for the property first: assigning one that does not exist fails to load the
-widget.
+widget. Mark such a check with `// qmllint disable missing-property`.
 
 ## Testing
 
@@ -102,12 +103,10 @@ There are no automated tests. `tools/install.sh` copies the working copy over
 the installed widget and restarts plasmashell, so it disturbs the running
 desktop: ask before you run it in someone's session.
 
-Checks:
-
-- Python: `ruff format --check tools/flags` and `ruff check tools/flags`.
-- Shell: `shellcheck -S warning tools/*.sh`.
-- QML: `qmllint`. The only expected warnings are unqualified access to the
-  `i18n` functions, which Plasma's localization context provides.
+`tools/check.sh` runs the checks: ruff, shellcheck, qmllint, `msgfmt --check`
+and `reuse lint`. It accepts no qmllint warnings but those for what Plasma
+provides at run time: the unqualified `i18n` functions and the settings in
+`Plasmoid.configuration`.
 
 CI runs on pushes to `main` and on pull requests, in Ubuntu 26.04 containers.
 It has two jobs: "Linting" rejects single-quoted `i18n` strings in QML, which

@@ -66,6 +66,7 @@ and back in, and set **Keyboard Layout** back to *Shown when relevant*.
   Breeze sets. It needs Python 3.11 or later and nothing else.
 - `python3 tools/translations.py` updates the translations in `po/` after a
   change to the strings. It needs GNU gettext.
+- `tools/check.sh` runs the linters and checks the licensing.
 
 ## License
 
