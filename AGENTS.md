@@ -117,6 +117,8 @@ KDE's translation tools do not support, and "Licensing" runs `reuse lint`.
 - Commits follow Conventional Commits, `type(scope): description`. The scopes
   in use are `ui`, `flags`, `tools` and `metadata`. README and screenshot
   changes use `docs`, and CI changes use `ci`.
+- Versions follow Semantic Versioning, set by what changed since the last
+  release. Raising the Plasma minimum is a breaking change.
 <!-- REUSE-IgnoreStart -->
 - Every source file starts with SPDX headers:
   `SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>` and
@@ -125,7 +127,8 @@ KDE's translation tools do not support, and "Licensing" runs `reuse lint`.
   become a range, as in "2026–2028", once the project spans several. Files that
   cannot hold comments, and the flags, are annotated in `REUSE.toml`.
 <!-- REUSE-IgnoreEnd -->
-- Follow the style of the surrounding code.
+- Follow the style of the surrounding code. ruff formats and lints the Python
+  tools.
 - Comments explain why, not what; obvious code gets none. They are line
   comments (`//`, `#`) in full sentences, with American spelling. No
   documentation comments (`/*! */`, `/** */`, docstrings), change history or
@@ -134,7 +137,12 @@ KDE's translation tools do not support, and "Licensing" runs `reuse lint`.
 - The description in `metadata.json` has at most six words and says what the
   widget does, not how it is built. The README and the GitHub repository repeat
   it.
-- Every user-visible string goes through `i18nc` with a context. No emoji.
+- Every user-visible string goes through `i18nc` with a context, in double
+  quotes. No emoji anywhere.
+- Icons in the interface come from the current icon theme, by name. Only the
+  flags and the widget's own icon are bundled.
+- Flagpole is not a KDE project: bugs go to its GitHub issues, and nothing in it
+  asks for donations.
 - Changes to how things look need the maintainer's visual review before they
   are committed. This covers flag artwork, the widget, the settings page and
   the screenshots. Render previews and leave the change uncommitted.
