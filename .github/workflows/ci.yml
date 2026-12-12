@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>
+# SPDX-License-Identifier: CC0-1.0
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+  QT_QPA_PLATFORM: offscreen
+  # Leaks inside system libraries, such as OpenSSL on Tumbleweed, would fail the tests.
+  ASAN_OPTIONS: detect_leaks=0
+  UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+
+# Static checks run on the Kubuntu LTS release, whose tool versions stay fixed until the minimums move.
+jobs:
+  linting:
+    name: Linting
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v7
+      # KDE's translation tools do not support single-quoted i18n strings in QML.
+      - run: |
+          ! grep -RIn --include='*.qml' -E "i18nd?c?p?\('" .
+
+  licensing:
+    name: Licensing
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - run: apt update && apt install -y --no-install-recommends reuse
+      - uses: actions/checkout@v7
+      - run: reuse lint

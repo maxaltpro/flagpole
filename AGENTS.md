@@ -29,6 +29,7 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/flags/`: makes the flag sets.
 - `tools/translations.py`: updates the translations.
+- `.github/workflows/ci.yml`: the CI workflow.
 - `docs/`: the README screenshots.
 - `LICENSES/` and `REUSE.toml`: licensing, per the REUSE specification.
   `LICENSE` repeats the GPL for GitHub, which looks for it there.
@@ -108,11 +109,15 @@ Checks:
 - QML: `qmllint`. The only expected warnings are unqualified access to the
   `i18n` functions, which Plasma's localization context provides.
 
+CI runs on pushes to `main` and on pull requests, in Ubuntu 26.04 containers.
+It has two jobs: "Linting" rejects single-quoted `i18n` strings in QML, which
+KDE's translation tools do not support, and "Licensing" runs `reuse lint`.
+
 ## Conventions
 
 - Commits follow Conventional Commits, `type(scope): description`. The scopes
   in use are `ui`, `flags`, `tools` and `metadata`. README and screenshot
-  changes use `docs`.
+  changes use `docs`, and CI changes use `ci`.
 <!-- REUSE-IgnoreStart -->
 - Every source file starts with SPDX headers:
   `SPDX-FileCopyrightText: 2026 Maxim Altoukhov <dev@maxalt.pro>` and
