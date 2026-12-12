@@ -20,11 +20,15 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
     sizes). `layoutmap.js`: XKB layout names to flag names.
   - `contents/config/main.xml`: the settings and their defaults.
   - `contents/flags/<set>/`: the flags as `.svg`, plus the set's `LICENSE`.
+  - `contents/locale/`: the compiled translations, where Plasma looks for a
+    widget's translations.
   - `contents/icons/flagpole.svg`: the widget's icon, on the 48 px grid of
     the Breeze app icons. `metadata.json` names it as `/icons/flagpole.svg`,
     a path within `contents/`; `main.qml` also sets it as `Plasmoid.icon`.
+- `po/`: the translation template and catalogs, one per language.
 - `tools/install.sh`: installs or updates the widget for the current user.
 - `tools/flags/`: makes the flag sets.
+- `tools/translations.py`: updates the translations.
 - `docs/`: the README screenshots.
 - `LICENSES/` and `REUSE.toml`: licensing, per the REUSE specification.
   `LICENSE` repeats the GPL for GitHub, which looks for it there.
@@ -60,6 +64,24 @@ vector country flags. It behaves like the built-in Keyboard Layout widget
   annotation in `REUSE.toml`, and a credit in the README's License section.
 - The default set is `defaultSetId` in `flagsets.js` and the `flagSet` default
   in `config/main.xml`. Keep the two the same.
+
+## Translations
+
+- The domain is `plasma_applet_pro.maxalt.flagpole`. Plasma loads it from
+  `package/contents/locale/`, which is generated: never edit it by hand.
+- After changing a user-visible string, run `python3 tools/translations.py`:
+  it updates the template and the catalogs in `po/`, compiles them into the
+  package, and copies the translations of `metadata.json`'s description and
+  author task into it. Fill in the new strings in every catalog, rerun it, and
+  commit the strings, `po/`, `package/contents/locale/` and `metadata.json`
+  together. The tool fails while any catalog has gaps.
+- The catalogs cover the languages of Plasma's built-in Keyboard Layout widget.
+  Reuse KDE's own translations of the same terms, as installed under
+  `/usr/share/locale`, so that the widget reads like the rest of Plasma.
+- `flagsets.js` is not a library (`.pragma library`), so that it can call
+  `i18nc` for the set names. A file with a `FlagIcon` in a delegate needs
+  `pragma ComponentBehavior: Bound`: without it, `i18nc` is not found there and
+  no flag is shown.
 
 ## Compatibility
 

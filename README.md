@@ -64,6 +64,8 @@ and back in, and set **Keyboard Layout** back to *Shown when relevant*.
 - `python3 tools/flags` makes the flag sets. It downloads Twemoji and Circle
   Flags at the releases pinned in `tools/flags/upstream.py` and draws the
   Breeze sets. It needs Python 3.11 or later and nothing else.
+- `python3 tools/translations.py` updates the translations in `po/` after a
+  change to the strings. It needs GNU gettext.
 
 ## License
 
